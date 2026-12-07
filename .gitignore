@@ -34,3 +34,6 @@ lighthouse*.json
 *.patch
 .patches
 *.zip
+
+# Backup credentials
+ops/backup/backup.env
