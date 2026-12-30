@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { JsonLd, ORG_ID } from '@/components/JsonLd';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -39,72 +39,31 @@ interface HomePageProps {
 export function HomePage({ onOpenQuote }: HomePageProps) {
   const site = getSiteConfig();
 
-  useEffect(() => {
-
-    const homeSchema = {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'WebSite',
-          '@id': 'https://bmtechx.in/#website',
-          'url': 'https://bmtechx.in/',
-          'name': 'BM TechX',
-          'description': 'Fixed-price digital growth for Tamil Nadu businesses',
-          'publisher': { '@id': 'https://bmtechx.in/#organization' },
+  const schemaData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': 'https://bmtechx.in/#website',
+        'url': 'https://bmtechx.in/',
+        'name': 'BM TechX',
+        'description': 'Fixed-price digital growth for Tamil Nadu businesses',
+        'inLanguage': 'en-IN',
+        'publisher': { '@id': ORG_ID },
+      },
+      {
+        '@type': 'ProfessionalService',
+        // Same entity as in index.html (one @id); only the extra facts are listed here
+        '@id': ORG_ID,
+        'name': 'BM TechX',
+        'geo': {
+          '@type': 'GeoCoordinates',
+          'latitude': 11.9338,
+          'longitude': 79.8297,
         },
-        {
-          '@type': 'ProfessionalService',
-          '@id': 'https://bmtechx.in/#localbusiness',
-          'name': 'BM TechX',
-          'image': 'https://bmtechx.in/og-image.png',
-          'url': 'https://bmtechx.in',
-          'telephone': '+91-99449-40051',
-          'priceRange': '₹₹',
-          'parentOrganization': { '@id': 'https://bmtechx.in/#organization' },
-          'address': {
-            '@type': 'PostalAddress',
-            'streetAddress': '78 Lenin Street, Kosapalayam',
-            'addressLocality': 'Puducherry',
-            'addressRegion': 'Puducherry',
-            'postalCode': '605013',
-            'addressCountry': 'IN',
-          },
-          'geo': {
-            '@type': 'GeoCoordinates',
-            'latitude': 11.9338,
-            'longitude': 79.8297,
-          },
-          'openingHoursSpecification': [
-            {
-              '@type': 'OpeningHoursSpecification',
-              'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-              'opens': '10:00',
-              'closes': '19:00',
-            },
-          ],
-          'areaServed': [
-            { '@type': 'City', 'name': 'Puducherry' },
-            { '@type': 'City', 'name': 'Cuddalore' },
-            { '@type': 'City', 'name': 'Villupuram' },
-            { '@type': 'City', 'name': 'Chennai' },
-            { '@type': 'City', 'name': 'Madurai' },
-          ],
-          'knowsLanguage': ['en', 'ta'],
-        },
-      ],
-    };
-
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.id = 'home-schema';
-    script.text = JSON.stringify(homeSchema);
-    document.head.appendChild(script);
-
-    return () => {
-      const existing = document.getElementById('home-schema');
-      if (existing) existing.remove();
-    };
-  }, []);
+      },
+    ],
+  };
 
   const homeFaqItems = [
     {
@@ -121,7 +80,7 @@ export function HomePage({ onOpenQuote }: HomePageProps) {
     },
     {
       q: 'How long does SEO take to show results?',
-      a: 'Three to six months for meaningful movement, and longer on competitive terms. Anyone promising you first position in 30 days is telling you something that is not true. Our minimum engagement is three months because anything shorter cannot produce a result worth showing you.',
+      a: 'Three to six months for meaningful movement, and longer on competitive terms. Anyone promising you first position in 30 days is telling you something that is not true. Plans are billed monthly, and we recommend giving any plan at least three months before you judge it.',
     },
     {
       q: 'Do you work outside Pondicherry?',
@@ -188,7 +147,7 @@ export function HomePage({ onOpenQuote }: HomePageProps) {
                   size="lg"
                   className="w-full sm:w-auto text-base font-extrabold rounded-2xl border-2 border-white/80 text-white bg-transparent hover:bg-[#FFE600] hover:border-[#FFE600] hover:text-black transition-all"
                 >
-                  <Link to="/pricing">See all prices →</Link>
+                  <Link to="/pricing/">See all prices →</Link>
                 </Button>
               </div>
 
@@ -617,7 +576,7 @@ export function HomePage({ onOpenQuote }: HomePageProps) {
           body="No slow WordPress themes. We hand-code every page in React so it opens quickly on mobile phones in Cuddalore as well as in Chennai."
           points={['Live in 48 working hours from ₹2,999', 'Mobile-first, SEO-ready from day one', 'Domain and server included for year one']}
           cta="See website packages"
-          to="/services/website-development"
+          to="/services/website-development/"
           visual={<div className="glass-card p-5 sm:p-7"><BrowserBuild /></div>}
         />
 
@@ -628,7 +587,7 @@ export function HomePage({ onOpenQuote }: HomePageProps) {
           body="Our LeadOS assistant qualifies the lead, answers the common questions and drops the details straight into your Google Sheet."
           points={['Instant replies in Tamil and English', 'Leads synced to Google Sheets', 'Follow-ups over the next few days, automatically']}
           cta="Explore automation"
-          to="/services/whatsapp-automation"
+          to="/services/whatsapp-automation/"
           visual={<WhatsAppPhone />}
         />
 
@@ -638,7 +597,7 @@ export function HomePage({ onOpenQuote }: HomePageProps) {
           body="Google Maps SEO and Facebook and Instagram ads that send people to a call or a WhatsApp message — and we report enquiries, not vanity likes."
           points={['Google Business Profile optimisation', 'Ads that lead straight to WhatsApp', 'Monthly report of real enquiries']}
           cta="See SEO and ads plans"
-          to="/services/seo"
+          to="/services/seo/"
           visual={<GrowthChart />}
         />
 
@@ -828,6 +787,8 @@ export function HomePage({ onOpenQuote }: HomePageProps) {
           </div>
         </div>
       </section>
+
+      <JsonLd data={schemaData} />
     </div>
   );
 }

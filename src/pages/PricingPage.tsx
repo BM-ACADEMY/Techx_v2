@@ -5,9 +5,11 @@ import { PriceVisual } from '@/components/visuals/PageVisuals';
 import { ShieldCheck, ArrowRight, Bot, Code, Check } from 'lucide-react';
 import { PriceCard } from '@/components/PriceCard';
 import { WhatsAppCTA } from '@/components/WhatsAppCTA';
+import { JsonLd } from '@/components/JsonLd';
+import { breadcrumbSchema, graph, offerCatalog } from '@/lib/schema';
 import { FAQ } from '@/components/FAQ';
 import { EmailCTA } from '@/components/EmailCTA';
-import { formatPrice, getPlanById } from '@/data/dataLayer';
+import { formatPrice, getPlanById, getPricing } from '@/data/dataLayer';
 
 const fromPrice = (ids: string[]): number =>
   Math.min(...ids.map((id) => getPlanById(id)?.price ?? Number.POSITIVE_INFINITY));
@@ -57,6 +59,12 @@ export function PricingPage({ onOpenQuote }: PricingPageProps) {
       a: 'Message us on WhatsApp. If we cannot do it, we will say so honestly, and where we can we will point you to someone who can.',
     },
   ];
+
+  const { one_time, monthly, extras } = getPricing();
+  const schemaData = graph(
+    breadcrumbSchema(['Pricing', '/pricing/']),
+    offerCatalog('BM TechX published prices', [...one_time, ...monthly, ...extras].map((p) => p.id)),
+  );
 
   const terms = [
     { label: '18% GST', detail: 'Every price above excludes 18% GST. We show the pre-GST figure because that is how official tax invoices are billed.' },
@@ -326,6 +334,7 @@ export function PricingPage({ onOpenQuote }: PricingPageProps) {
           <EmailCTA src="pricing-email" subject="Pricing" tone="light" />
         </div>
       </section>
+      <JsonLd data={schemaData} />
     </div>
   );
 }

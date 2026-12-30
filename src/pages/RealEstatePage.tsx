@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { JsonLd, ORG_ID } from '@/components/JsonLd';
 import {
   Building2,
   TrendingUp,
@@ -17,75 +17,51 @@ import { FAQ } from '@/components/FAQ';
 import { ComboCard } from '@/components/ComboCard';
 
 export function RealEstatePage() {
-  // SEO Metadata & Schema Injection
-  useEffect(() => {
-
-    const schemaId = 'real-estate-service-schema';
-    let scriptTag = document.getElementById(schemaId) as HTMLScriptElement | null;
-    if (!scriptTag) {
-      scriptTag = document.createElement('script');
-      scriptTag.id = schemaId;
-      scriptTag.type = 'application/ld+json';
-      document.head.appendChild(scriptTag);
-    }
-
-    const schemaData = {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Home',
-              item: 'https://bmtechx.in/',
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'Industries',
-              item: 'https://bmtechx.in/services/',
-            },
-            {
-              '@type': 'ListItem',
-              position: 3,
-              name: 'Real Estate Marketing',
-              item: 'https://bmtechx.in/industries/real-estate/',
-            },
-          ],
-        },
-        {
-          '@type': 'Service',
-          name: 'Real Estate Digital Marketing in Tamil Nadu',
-          serviceType: 'Property Lead Generation & Performance Advertising',
-          description:
-            'Verified property leads delivered to WhatsApp. Campaigns run across Madurai, Trichy and Namakkal with a published cost-per-lead target.',
-          provider: {
-            '@type': 'Organization',
-            name: 'BM TechX',
-            url: 'https://bmtechx.in',
+  // Structured data, rendered into the page HTML so crawlers read it without JavaScript
+  const schemaData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://bmtechx.in/',
           },
-          areaServed: [
-            { '@type': 'City', name: 'Madurai' },
-            { '@type': 'City', name: 'Trichy' },
-            { '@type': 'City', name: 'Namakkal' },
-            { '@type': 'City', name: 'Puducherry' },
-            { '@type': 'City', name: 'Villupuram' },
-            { '@type': 'State', name: 'Tamil Nadu' },
-          ],
-        },
-      ],
-    };
-
-    scriptTag.textContent = JSON.stringify(schemaData);
-
-    return () => {
-      if (scriptTag && scriptTag.parentNode) {
-        scriptTag.parentNode.removeChild(scriptTag);
-      }
-    };
-  }, []);
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Industries',
+            item: 'https://bmtechx.in/services/',
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: 'Real Estate Marketing',
+            item: 'https://bmtechx.in/industries/real-estate/',
+          },
+        ],
+      },
+      {
+        '@type': 'Service',
+        name: 'Real Estate Digital Marketing in Tamil Nadu',
+        serviceType: 'Property Lead Generation & Performance Advertising',
+        description:
+          'Verified property leads delivered to WhatsApp. Campaigns run across Madurai, Trichy and Namakkal with a published cost-per-lead target.',
+        provider: { '@id': ORG_ID },
+        areaServed: [
+          { '@type': 'City', name: 'Madurai' },
+          { '@type': 'City', name: 'Trichy' },
+          { '@type': 'City', name: 'Namakkal' },
+          { '@type': 'City', name: 'Puducherry' },
+          { '@type': 'City', name: 'Villupuram' },
+          { '@type': 'State', name: 'Tamil Nadu' },
+        ],
+      },
+    ],
+  };
 
   const realEstateFaqs = [
     {
@@ -448,6 +424,8 @@ export function RealEstatePage() {
           />
         </div>
       </section>
+
+      <JsonLd data={schemaData} />
     </div>
   );
 }

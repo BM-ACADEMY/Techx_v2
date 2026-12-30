@@ -2,6 +2,8 @@ import { Link, useParams } from 'react-router-dom'
 import { ArrowRight, Check, ChevronRight, X } from 'lucide-react'
 import { EmailCTA } from '@/components/EmailCTA'
 import { WhatsAppCTA } from '@/components/WhatsAppCTA'
+import { JsonLd } from '@/components/JsonLd'
+import { breadcrumbSchema, graph, serviceSchema } from '@/lib/schema'
 import { FAQ } from '@/components/FAQ'
 import { ComboCard } from '@/components/ComboCard'
 import { SlotsBanner } from '@/components/SlotsBanner'
@@ -14,6 +16,17 @@ export function IndustryPage() {
   const ind = getIndustry(slug)
   if (!ind) return <NotFoundPage />
   const others = INDUSTRIES.filter((i) => i.slug !== ind.slug)
+  const path = `/industries/${ind.slug}/`
+  const schema = graph(
+    breadcrumbSchema(['Services', '/services/'], [ind.name, path]),
+    serviceSchema({
+      path,
+      name: ind.headline,
+      description: ind.answer,
+      catalogName: `Plans for ${ind.name.toLowerCase()}`,
+      planIds: ind.plans,
+    }),
+  )
 
   return (
     <div className="space-y-16 sm:space-y-24 py-12 px-4 sm:px-6 max-w-7xl mx-auto">
@@ -98,6 +111,7 @@ export function IndustryPage() {
         <Link to="/industries/real-estate/" className="font-bold text-bm-navy hover:underline">Real Estate</Link>
         {others.map((o) => (<Link key={o.slug} to={`/industries/${o.slug}/`} className="font-bold text-bm-navy hover:underline">{o.name}</Link>))}
       </nav>
+      <JsonLd data={schema} />
     </div>
   )
 }

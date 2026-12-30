@@ -1,4 +1,5 @@
-import { useEffect } from 'react';
+import { FAQ } from '@/components/FAQ';
+import { JsonLd, ORG_ID } from '@/components/JsonLd';
 import { Link } from 'react-router-dom';
 import { PageHero } from '@/components/visuals/PageHero';
 import { AboutVisual } from '@/components/visuals/PageVisuals';
@@ -19,77 +20,72 @@ import {
 import { SITE_CONFIG } from '@/data/siteData';
 import { WhatsAppCTA } from '@/components/WhatsAppCTA';
 
+const ABOUT_FAQ = [
+  {
+    q: 'What is BM TechX?',
+    a: 'BM TechX is a digital marketing and web development agency in Puducherry (Pondicherry), India. It builds custom-coded websites and online stores and runs SEO, Meta Ads, Instagram and WhatsApp automation for businesses across Tamil Nadu, at prices published on its website.',
+  },
+  {
+    q: 'Is BM TechX a registered company?',
+    a: 'Yes. BM TechX is a brand of Afra Ventures Private Limited, registered in September 2026 with CIN U62011PY2026PTC009819 and GSTIN 34ABGCA7083D1ZS. You can look up the CIN on the Ministry of Corporate Affairs portal.',
+  },
+  {
+    q: 'Who runs BM TechX?',
+    a: 'Kamar is the founder and leads strategy. Karthika leads SEO and operations, Imran leads content and design, and Babila leads social media and Meta Ads.',
+  },
+  {
+    q: 'Who owns the website and domain after you build it?',
+    a: 'You do. The domain is registered in your business name, and you keep it if you ever leave.',
+  },
+  {
+    q: 'How is BM TechX connected to BM Academy?',
+    a: 'Both are part of Afra Ventures Private Limited. BM Academy is the training division, and several of our technical contributors were trained there.',
+  },
+];
+
 export function AboutPage() {
-  useEffect(() => {
-
-    // Organization & Breadcrumb Schema
-    const orgSchema = {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Organization",
-          "@id": "https://bmtechx.in/#organization",
-          "name": "BM TechX",
-          "legalName": "Afra Ventures Private Limited",
-          "url": "https://bmtechx.in",
-          "logo": "https://bmtechx.in/images/logo.png",
-          "foundingDate": "2026-09",
-          "identifier": {
-            "@type": "PropertyValue",
-            "name": "CIN",
-            "value": "U62011PY2026PTC009819"
-          },
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "78 Lenin Street, Kosapalayam",
-            "addressLocality": "Puducherry",
-            "postalCode": "605013",
-            "addressCountry": "IN"
-          },
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": "+91-99449-40051",
-            "contactType": "customer service",
-            "areaServed": "IN",
-            "availableLanguage": ["en", "ta"]
-          },
-          "sameAs": [
-            "https://www.facebook.com/bmtechx",
-            "https://www.instagram.com/bmtechx"
-          ]
+  // Same entity as in index.html (one @id); only the extra facts are listed here
+  const schemaData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": ORG_ID,
+        "name": "BM TechX",
+        "foundingDate": "2026-09",
+        "identifier": {
+          "@type": "PropertyValue",
+          "name": "CIN",
+          "value": "U62011PY2026PTC009819"
         },
-        {
-          "@type": "BreadcrumbList",
-          "@id": "https://bmtechx.in/about/#breadcrumb",
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Home",
-              "item": "https://bmtechx.in/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "About",
-              "item": "https://bmtechx.in/about/"
-            }
-          ]
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+91-99449-40051",
+          "contactType": "customer service",
+          "areaServed": "IN",
+          "availableLanguage": ["en", "ta"]
         }
-      ]
-    };
-
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.id = 'about-schema';
-    script.text = JSON.stringify(orgSchema);
-    document.head.appendChild(script);
-
-    return () => {
-      const existing = document.getElementById('about-schema');
-      if (existing) existing.remove();
-    };
-  }, []);
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://bmtechx.in/about/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://bmtechx.in/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "About",
+            "item": "https://bmtechx.in/about/"
+          }
+        ]
+      }
+    ]
+  };
 
   return (
     <div className="py-12 px-4 max-w-5xl mx-auto space-y-16">
@@ -394,9 +390,15 @@ export function AboutPage() {
         </div>
       </section>
 
+      <FAQ
+        items={ABOUT_FAQ}
+        title="About BM TechX, in short"
+        subtitle="The facts people check before they pay an agency."
+      />
+
       {/* BLOCK 7: CTA */}
       <section className="bg-bm-navy-deep text-white p-8 sm:p-10 rounded-2xl text-center space-y-6">
-        <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+        <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
           Come and see the office, or just message us.
         </h2>
         <p className="text-sm text-white/80 max-w-xl mx-auto">
@@ -411,6 +413,8 @@ export function AboutPage() {
           />
         </div>
       </section>
+
+      <JsonLd data={schemaData} />
     </div>
   );
 }

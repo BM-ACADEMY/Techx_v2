@@ -1,5 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { FAQ } from '@/components/FAQ';
+import { JsonLd } from '@/components/JsonLd';
 import { PageHero } from '@/components/visuals/PageHero';
 import { WorkVisual } from '@/components/visuals/PageVisuals';
 import {
@@ -18,6 +20,25 @@ import {
 } from 'lucide-react';
 import { WhatsAppCTA } from '@/components/WhatsAppCTA';
 
+const WORK_FAQ = [
+  {
+    q: 'What kind of projects has BM TechX delivered?',
+    a: 'Websites and online stores, a custom hotel booking system, local SEO, Instagram management and Meta lead generation for real estate. Each case study on this page states the service, the place and the result.',
+  },
+  {
+    q: 'Why are some clients not named?',
+    a: 'We name a client only when they have agreed. Where a client prefers privacy, we publish the sector and the city instead, and we never invent a client or a review.',
+  },
+  {
+    q: 'Can I speak to one of your clients?',
+    a: 'Yes. Ask us on WhatsApp and we will introduce you to a client in your industry who has agreed to take calls.',
+  },
+  {
+    q: 'Will I get the same results?',
+    a: 'Nobody can promise that. Results depend on your offer, your location, your budget and how quickly you answer enquiries. We agree the work and the reporting in writing, and report the real numbers.',
+  },
+];
+
 interface WorkPageProps {
   onOpenQuote?: (service?: string) => void;
 }
@@ -25,75 +46,55 @@ interface WorkPageProps {
 export function WorkPage({ onOpenQuote }: WorkPageProps) {
   const [selectedCategory, setSelectedCategory] = useState<'all' | 'real-estate' | 'seo' | 'social' | 'custom'>('all');
 
-  // SEO Metadata & Schema Injection
-  useEffect(() => {
-
-    const schemaId = 'work-page-schema';
-    let scriptTag = document.getElementById(schemaId) as HTMLScriptElement | null;
-    if (!scriptTag) {
-      scriptTag = document.createElement('script');
-      scriptTag.id = schemaId;
-      scriptTag.type = 'application/ld+json';
-      document.head.appendChild(scriptTag);
-    }
-
-    const schemaData = {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Home',
-              item: 'https://bmtechx.in/',
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'Our Work',
-              item: 'https://bmtechx.in/work/',
-            },
-          ],
-        },
-        {
-          '@type': 'ItemList',
-          name: 'BM TechX Client Results & Case Studies',
-          description:
-            'Real projects with verified numbers — verified property leads across three districts, villa SEO in Pondicherry, custom booking systems.',
-          itemListElement: [
-            {
-              '@type': 'Article',
-              position: 1,
-              headline: 'Real Estate Multi-City Lead Generation (500 Verified Leads)',
-              url: 'https://bmtechx.in/work/#real-estate-multi-city',
-            },
-            {
-              '@type': 'Article',
-              position: 2,
-              headline: 'Boutique Villa SEO in Pondicherry (Growth Plan)',
-              url: 'https://bmtechx.in/work/#pondicherry-villa-seo',
-            },
-            {
-              '@type': 'Article',
-              position: 3,
-              headline: 'Custom Hotel Room Booking Platform',
-              url: 'https://bmtechx.in/work/#hotel-booking-system',
-            },
-          ],
-        },
-      ],
-    };
-
-    scriptTag.textContent = JSON.stringify(schemaData);
-
-    return () => {
-      if (scriptTag && scriptTag.parentNode) {
-        scriptTag.parentNode.removeChild(scriptTag);
-      }
-    };
-  }, []);
+  // Structured data, rendered into the page HTML so crawlers read it without JavaScript
+  const schemaData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://bmtechx.in/',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Our Work',
+            item: 'https://bmtechx.in/work/',
+          },
+        ],
+      },
+      {
+        '@type': 'ItemList',
+        name: 'BM TechX Client Results & Case Studies',
+        description:
+          'Real projects with verified numbers — verified property leads across three districts, villa SEO in Pondicherry, custom booking systems.',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Real Estate Multi-City Lead Generation (500 Verified Leads)',
+            url: 'https://bmtechx.in/work/#real-estate-multi-city',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Boutique Villa SEO in Pondicherry (Growth Plan)',
+            url: 'https://bmtechx.in/work/#pondicherry-villa-seo',
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: 'Custom Hotel Room Booking Platform',
+            url: 'https://bmtechx.in/work/#hotel-booking-system',
+          },
+        ],
+      },
+    ],
+  };
 
   const caseStudies = [
     {
@@ -474,6 +475,12 @@ export function WorkPage({ onOpenQuote }: WorkPageProps) {
         </div>
       </section>
 
+      <FAQ
+        items={WORK_FAQ}
+        title="Questions about our work"
+        subtitle="How we report results and what you can check yourself."
+      />
+
       {/* ========================================================= */}
       {/* BLOCK 5 — CLOSING CTA: DIRECT CLIENT INTRODUCTION         */}
       {/* ========================================================= */}
@@ -505,6 +512,8 @@ export function WorkPage({ onOpenQuote }: WorkPageProps) {
           )}
         </div>
       </section>
+
+      <JsonLd data={schemaData} />
     </div>
   );
 }

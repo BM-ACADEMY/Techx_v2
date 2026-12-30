@@ -1,6 +1,7 @@
-import { useEffect, type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ChevronRight, Clock, Phone } from 'lucide-react'
+import { JsonLd, ORG_ID } from '@/components/JsonLd'
 import { WhatsAppCTA } from '@/components/WhatsAppCTA'
 import { getPost, POSTS, type Post, type PostImage } from '@/data/posts'
 import { formatPrice, getPlanById, getSiteConfig } from '@/data/dataLayer'
@@ -58,60 +59,51 @@ function PostFigure({ image, priority = false }: { image: PostImage; priority?: 
   )
 }
 
-function useArticleSchema(post: Post | undefined) {
-  useEffect(() => {
-    if (!post) return
-    const el = document.createElement('script')
-    el.type = 'application/ld+json'
-    el.id = 'article-schema'
-    el.text = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'BlogPosting',
-          headline: post.title,
-          description: post.description,
-          datePublished: post.date,
-          dateModified: post.updated ?? post.date,
-          ...(post.hero ? { image: [imgUrl(post.hero.src, 1200)] } : {}),
-          inLanguage: 'en-IN',
-          mainEntityOfPage: `https://bmtechx.in/blog/${post.slug}/`,
-          author: { '@type': 'Organization', name: 'BM TechX' },
-          publisher: { '@type': 'Organization', name: 'BM TechX', url: 'https://bmtechx.in' },
-        },
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://bmtechx.in/' },
-            { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://bmtechx.in/blog/' },
-            { '@type': 'ListItem', position: 3, name: post.title, item: `https://bmtechx.in/blog/${post.slug}/` },
-          ],
-        },
-        ...(post.faqs?.length
-          ? [{
-              '@type': 'FAQPage',
-              mainEntity: post.faqs.map((f) => ({
-                '@type': 'Question',
-                name: f.q,
-                acceptedAnswer: { '@type': 'Answer', text: f.a },
-              })),
-            }]
-          : []),
+const articleSchema = (post: Post) => ({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BlogPosting',
+      headline: post.title,
+      description: post.description,
+      datePublished: post.date,
+      dateModified: post.updated ?? post.date,
+      ...(post.hero ? { image: [imgUrl(post.hero.src, 1200)] } : {}),
+      inLanguage: 'en-IN',
+      mainEntityOfPage: `https://bmtechx.in/blog/${post.slug}/`,
+      author: { '@type': 'Organization', '@id': ORG_ID, name: 'BM TechX', url: 'https://bmtechx.in/' },
+      publisher: { '@type': 'Organization', '@id': ORG_ID, name: 'BM TechX', url: 'https://bmtechx.in/' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://bmtechx.in/' },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://bmtechx.in/blog/' },
+        { '@type': 'ListItem', position: 3, name: post.title, item: `https://bmtechx.in/blog/${post.slug}/` },
       ],
-    })
-    document.head.appendChild(el)
-    return () => el.remove()
-  }, [post])
-}
+    },
+    ...(post.faqs?.length
+      ? [{
+          '@type': 'FAQPage',
+          mainEntity: post.faqs.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: fill(f.a) },
+          })),
+        }]
+      : []),
+  ],
+})
 
 export function BlogPostPage() {
   const { slug = '' } = useParams()
   const post = getPost(slug)
-  useArticleSchema(post)
   if (!post) return <NotFoundPage />
 
   const site = getSiteConfig()
-  const more = POSTS.filter((p) => p.slug !== post.slug).slice(0, 3)
+  // The next three guides in the list (wrapping round), so every guide gets links from others
+  const at = POSTS.indexOf(post)
+  const more = [1, 2, 3].map((n) => POSTS[(at + n) % POSTS.length])
 
   return (
     <div className="py-12 px-4 sm:px-6 max-w-3xl mx-auto space-y-10">
@@ -128,7 +120,7 @@ export function BlogPostPage() {
           <span className="font-bold text-bm-orange bg-bm-orange/10 px-2.5 py-0.5 rounded-full">{post.tag}</span>
           <span className="text-bm-ink-faint flex items-center gap-1"><Clock className="w-3 h-3" /> {post.readTime}</span>
           <time dateTime={post.date} className="text-bm-ink-faint">
-            {new Date(post.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
+            {new Date(post.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}
           </time>
         </div>
         <h1 className="text-3xl sm:text-5xl font-extrabold text-bm-navy-deep tracking-tight leading-tight">{post.title}</h1>
@@ -139,7 +131,7 @@ export function BlogPostPage() {
             <>
               {' · Updated '}
               <time dateTime={post.updated}>
-                {new Date(post.updated).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
+                {new Date(post.updated).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}
               </time>
             </>
           )}
@@ -192,7 +184,7 @@ export function BlogPostPage() {
           {post.faqs.map((f) => (
             <div key={f.q} className="space-y-1.5">
               <h3 className="text-base font-bold text-bm-navy-deep">{f.q}</h3>
-              <p className="text-sm sm:text-base leading-relaxed text-bm-ink">{f.a}</p>
+              <p className="text-sm sm:text-base leading-relaxed text-bm-ink">{fill(f.a)}</p>
             </div>
           ))}
         </section>
@@ -228,6 +220,7 @@ export function BlogPostPage() {
           ))}
         </ul>
       </nav>
+      <JsonLd data={articleSchema(post)} />
     </div>
   )
 }

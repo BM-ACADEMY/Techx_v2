@@ -1,4 +1,7 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useRef } from 'react';
+import { FAQ } from '@/components/FAQ';
+import { JsonLd, ORG_ID } from '@/components/JsonLd';
+import { breadcrumbSchema } from '@/lib/schema';
 import { PageHero } from '@/components/visuals/PageHero';
 import { ContactVisual } from '@/components/visuals/PageVisuals';
 import {
@@ -17,6 +20,29 @@ import { Textarea } from '@/components/ui/textarea';
 import { WhatsAppCTA } from '@/components/WhatsAppCTA';
 import { getSiteConfig } from '@/data/dataLayer';
 import { buildWhatsAppUrl, isValidIndianMobile, openWhatsApp, sendLead } from '@/lib/whatsapp';
+
+const CONTACT_FAQ = [
+  {
+    q: 'How do I contact BM TechX?',
+    a: 'Message or call +91 99449 40051, or email admin@bmtechx.in. WhatsApp is the fastest: first replies usually come within 5 to 15 minutes during working hours, Monday to Saturday, 10 AM to 7 PM.',
+  },
+  {
+    q: 'Where is the BM TechX office?',
+    a: 'The registered office is at 78 Lenin Street, Kosapalayam, Puducherry 605013. Message us on WhatsApp before you visit so we can confirm a time.',
+  },
+  {
+    q: 'What should I send in my first message?',
+    a: 'Send your business name, what you sell, your town and what you want to achieve. If you already have a website or a Google profile, include the link. That is enough for us to reply with a written scope and price.',
+  },
+  {
+    q: 'Do I have to pay for a quote?',
+    a: 'No. You get an itemised written scope and an exact price before you pay anything.',
+  },
+  {
+    q: 'Can I speak in Tamil?',
+    a: 'Yes. You can message or call us in Tamil or English.',
+  },
+];
 
 export function ContactPage() {
   const site = getSiteConfig();
@@ -40,73 +66,22 @@ export function ContactPage() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [whatsappUrl, setWhatsappUrl] = useState('');
 
-  // SEO Title & Schema Injection
-  useEffect(() => {
-
-    // Inject ContactPage & LocalBusiness Schema
-    const schemaId = 'contact-page-schema';
-    let scriptTag = document.getElementById(schemaId) as HTMLScriptElement | null;
-    if (!scriptTag) {
-      scriptTag = document.createElement('script');
-      scriptTag.id = schemaId;
-      scriptTag.type = 'application/ld+json';
-      document.head.appendChild(scriptTag);
-    }
-
-    const schemaData = {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'ContactPage',
-          '@id': 'https://bmtechx.in/contact/#webpage',
-          url: 'https://bmtechx.in/contact/',
-          name: 'Contact BM TechX | Pondicherry Digital Agency',
-          description:
-            'Message us on WhatsApp and get a written scope and price before you pay anything. Based in Puducherry, working across Tamil Nadu.',
-        },
-        {
-          '@type': 'ProfessionalService',
-          '@id': 'https://bmtechx.in/#localbusiness',
-          name: 'BM TechX',
-          url: 'https://bmtechx.in',
-          telephone: site.contact.calls.display,
-          priceRange: '₹₹',
-          address: {
-            '@type': 'PostalAddress',
-            streetAddress: site.entity.registered_address.street,
-            addressLocality: site.entity.registered_address.locality,
-            addressRegion: site.entity.registered_address.region,
-            postalCode: site.entity.registered_address.postal_code,
-            addressCountry: site.entity.registered_address.country,
-          },
-          openingHoursSpecification: [
-            {
-              '@type': 'OpeningHoursSpecification',
-              dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-              opens: '10:00',
-              closes: '19:00',
-            },
-          ],
-          areaServed: [
-            { '@type': 'City', name: 'Puducherry' },
-            { '@type': 'City', name: 'Cuddalore' },
-            { '@type': 'City', name: 'Villupuram' },
-            { '@type': 'City', name: 'Chennai' },
-            { '@type': 'City', name: 'Madurai' },
-          ],
-          knowsLanguage: ['en', 'ta'],
-        },
-      ],
-    };
-
-    scriptTag.textContent = JSON.stringify(schemaData);
-
-    return () => {
-      if (scriptTag && scriptTag.parentNode) {
-        scriptTag.parentNode.removeChild(scriptTag);
-      }
-    };
-  }, [site]);
+  // Structured data, rendered into the page HTML so crawlers read it without JavaScript
+  const schemaData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ContactPage',
+        '@id': 'https://bmtechx.in/contact/#webpage',
+        url: 'https://bmtechx.in/contact/',
+        name: 'Contact BM TechX | Pondicherry Digital Agency',
+        description:
+          'Message us on WhatsApp and get a written scope and price before you pay anything. Based in Puducherry, working across Tamil Nadu.',
+        mainEntity: { '@id': ORG_ID },
+      },
+      breadcrumbSchema(['Contact', '/contact/']),
+    ],
+  };
 
   // Handle Form Submission with Honeypot & Timing Check
   const handleSubmit = async (e: React.FormEvent) => {
@@ -717,6 +692,14 @@ export function ContactPage() {
           </div>
         </div>
       </section>
+
+      <FAQ
+        items={CONTACT_FAQ}
+        title="Before you message us"
+        subtitle="Quick answers on timing, visits and what to send."
+      />
+
+      <JsonLd data={schemaData} />
     </div>
   );
 }

@@ -1,4 +1,5 @@
-import { useEffect } from 'react';
+import { JsonLd, ORG_ID } from '@/components/JsonLd';
+import { offerCatalog } from '@/lib/schema';
 import { Link } from 'react-router-dom';
 import { PageHero } from '@/components/visuals/PageHero';
 import { WebVisual } from '@/components/visuals/PageVisuals';
@@ -28,99 +29,50 @@ interface WebsiteDevPageProps {
 }
 
 export function WebsiteDevPage({ onOpenQuote }: WebsiteDevPageProps) {
-  // SEO Metadata & Schema Injection
-  useEffect(() => {
-
-    const schemaId = 'web-dev-schema';
-    let scriptTag = document.getElementById(schemaId) as HTMLScriptElement | null;
-    if (!scriptTag) {
-      scriptTag = document.createElement('script');
-      scriptTag.id = schemaId;
-      scriptTag.type = 'application/ld+json';
-      document.head.appendChild(scriptTag);
-    }
-
-    const schemaData = {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Home',
-              item: 'https://bmtechx.in/',
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'Services',
-              item: 'https://bmtechx.in/services/',
-            },
-            {
-              '@type': 'ListItem',
-              position: 3,
-              name: 'Website Development',
-              item: 'https://bmtechx.in/services/website-development/',
-            },
-          ],
-        },
-        {
-          '@type': 'Service',
-          name: 'Website Development in Pondicherry',
-          serviceType: 'Custom Web Design & Development',
-          description:
-            'Custom-coded websites from Rs 2,999, live in 48 working hours. Domain and server included for year 1. Zero slow WordPress themes.',
-          provider: {
-            '@type': 'Organization',
-            name: 'BM TechX',
-            url: 'https://bmtechx.in',
+  // Structured data, rendered into the page HTML so crawlers read it without JavaScript
+  const schemaData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://bmtechx.in/',
           },
-          areaServed: [
-            { '@type': 'City', name: 'Puducherry' },
-            { '@type': 'City', name: 'Cuddalore' },
-            { '@type': 'City', name: 'Villupuram' },
-            { '@type': 'State', name: 'Tamil Nadu' },
-          ],
-          hasOfferCatalog: {
-            '@type': 'OfferCatalog',
-            name: 'Website Development Plans',
-            itemListElement: [
-              {
-                '@type': 'Offer',
-                itemOffered: {
-                  '@type': 'Service',
-                  name: 'Single-Page Website',
-                  description: 'One-page custom-coded website live in 48 working hours with domain and server.',
-                },
-                price: 2999,
-                priceCurrency: 'INR',
-              },
-              {
-                '@type': 'Offer',
-                itemOffered: {
-                  '@type': 'Service',
-                  name: 'Multi-Page Website',
-                  description: 'Multi-page custom-coded business website live in 5–7 working days with Google profile connection.',
-                },
-                price: 4999,
-                priceCurrency: 'INR',
-              },
-            ],
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Services',
+            item: 'https://bmtechx.in/services/',
           },
-        },
-      ],
-    };
-
-    scriptTag.textContent = JSON.stringify(schemaData);
-
-    return () => {
-      if (scriptTag && scriptTag.parentNode) {
-        scriptTag.parentNode.removeChild(scriptTag);
-      }
-    };
-  }, []);
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: 'Website Development',
+            item: 'https://bmtechx.in/services/website-development/',
+          },
+        ],
+      },
+      {
+        '@type': 'Service',
+        name: 'Website Development in Pondicherry',
+        serviceType: 'Custom Web Design & Development',
+        description:
+          'Custom-coded websites from Rs 2,999, live in 48 working hours. Domain and server included for year 1. Zero slow WordPress themes.',
+        provider: { '@id': ORG_ID },
+        areaServed: [
+          { '@type': 'City', name: 'Puducherry' },
+          { '@type': 'City', name: 'Cuddalore' },
+          { '@type': 'City', name: 'Villupuram' },
+          { '@type': 'State', name: 'Tamil Nadu' },
+        ],
+        hasOfferCatalog: offerCatalog('Website Development Plans', ['web-single', 'web-multi']),
+      },
+    ],
+  };
 
   const webDevFaqs = [
     {
@@ -617,6 +569,8 @@ export function WebsiteDevPage({ onOpenQuote }: WebsiteDevPageProps) {
           )}
         </div>
       </section>
+
+      <JsonLd data={schemaData} />
     </div>
   );
 }

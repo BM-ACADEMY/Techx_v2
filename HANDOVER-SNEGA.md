@@ -13,7 +13,7 @@ Branch built from the Black & Mustard redesign (`0270a24`) and merged with every
 - All unproven numbers removed (PageSpeed scores, 4.9 rating, uptime SLA, "Top 3", uncited percentages).
 - Prices are exactly as approved by Kamar (do not change any price). Contact email is admin@bmtechx.in and the GSTIN 34ABGCA7083D1ZS is shown in the footer and in the business data.
 - Per-page title, description, canonical and social tags: edit `src/data/seo-routes.json`.
-  `npm run build` also runs `scripts/prerender-meta.js`, which writes `dist/<route>/index.html` with those tags
+  `npm run build` also runs `scripts/prerender-meta.js`, which writes `dist/<route>/index.html` with those tags and the page's full content
   and regenerates `dist/sitemap.xml`. Link previews and crawlers see the right tags without JavaScript.
 - `public/_redirects` (Netlify / Cloudflare Pages) and `vercel.json` send unknown paths to the app. Keep the one your host uses.
 

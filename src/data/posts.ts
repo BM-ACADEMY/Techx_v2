@@ -123,6 +123,7 @@ export const POSTS: Post[] = [
     tag: 'Pricing',
     readTime: '5 min read',
     date: '2026-10-21',
+    updated: '2026-12-30',
     excerpt:
       'A plain breakdown of what a single-page site, a multi-page site and an online store cost, and the questions to ask any agency before you pay.',
     related: { label: 'See all published prices', to: '/pricing/' },
@@ -149,6 +150,12 @@ export const POSTS: Post[] = [
       { h: 'A note on honesty' },
       { p: 'A website does not bring customers by itself. It gives people who already hear about you somewhere to check you out, and it lets Google show you to people searching for what you sell. If you also want to be found on Google Maps and in search, that is a separate monthly [local SEO service](/services/seo/), and you can see its price on the pricing page.' },
     ],
+    faqs: [
+      { q: 'How much does a website cost in Puducherry?', a: 'At BM TechX a single-page website costs {{web-single}}, a multi-page website {{web-multi}} and an online store {{store}}, plus 18% GST. Other agencies in Puducherry quote more or less depending on pages, custom features and who writes the content, so always compare written scopes.' },
+      { q: 'What does a website cost from the second year?', a: 'Our single-page and multi-page websites renew at ₹1,999 plus GST a year, which covers the domain and server. The online store has no yearly renewal fee.' },
+      { q: 'How long does it take to build a business website?', a: 'A single-page site takes 48 working hours, a multi-page site 5 to 7 working days and an online store 7 to 10 working days. The clock starts when we have your content and logo.' },
+      { q: 'What is not included in the website price?', a: 'Photography, content writing beyond what you supply, and payment gateway work on the single-page and multi-page plans. The online store includes payment gateway integration and entry of the first 20 products.' },
+    ],
   },
   {
     slug: 'wordpress-vs-custom-code',
@@ -168,7 +175,7 @@ export const POSTS: Post[] = [
     },
     related: { label: 'See website development services', to: '/services/website-development/' },
     blocks: [
-      { p: 'Neither option wins in every category. The right choice for a business in Pondicherry, Cuddalore, Villupuram, Dindivanam or anywhere in Tamil Nadu depends on what the website actually needs to do. This guide compares both approaches so you can decide before you invest.' },
+      { p: 'Neither option wins in every category. The right choice for a business in Pondicherry, Cuddalore, Villupuram, Tindivanam or anywhere in Tamil Nadu depends on what the website actually needs to do. This guide compares both approaches so you can decide before you invest.' },
       { h: 'WordPress vs custom-coded website: comparison table' },
       { table: {
         head: ['Factor', 'WordPress website', 'Custom-coded website'],
@@ -324,7 +331,7 @@ export const POSTS: Post[] = [
       { p: 'You do not need the most complicated website. You need the right website for your business goals.' },
 
       { h: 'How BM TechX can help' },
-      { p: 'BM TechX helps businesses in Pondicherry, Cuddalore, Villupuram, Dindivanam and across Tamil Nadu plan their online presence through website development and digital marketing. The first step is understanding what your website needs to achieve. Depending on your requirements, the project may involve:' },
+      { p: 'BM TechX helps businesses in Pondicherry, Cuddalore, Villupuram, Tindivanam and across Tamil Nadu plan their online presence through website development and digital marketing. The first step is understanding what your website needs to achieve. Depending on your requirements, the project may involve:' },
       { ul: [
         'Business website planning and development',
         'Custom-coded website and application planning',
@@ -355,6 +362,7 @@ export const POSTS: Post[] = [
     tag: 'Local SEO',
     readTime: '7 min read',
     date: '2026-10-21',
+    updated: '2026-12-30',
     excerpt:
       'The steps that matter on Google Maps: a complete profile, consistent details, real photos, real reviews. No tricks, no guaranteed positions.',
     related: { label: 'See local SEO services', to: '/services/seo/' },
@@ -383,6 +391,12 @@ export const POSTS: Post[] = [
       { h: 'What to expect' },
       { p: 'Maps visibility builds over weeks and months, depends on your competition, and cannot be guaranteed. Measure calls, direction requests and website clicks in your profile insights rather than chasing one exact position. If you would like us to handle this for you, our [local SEO plans](/services/seo/) start at {{seo-starter}} per month.' },
     ],
+    faqs: [
+      { q: 'Is a Google Business Profile free?', a: 'Yes. Creating and managing a Google Business Profile is free. You pay only if you run ads or hire someone to manage the profile for you.' },
+      { q: 'How do I get my shop to show on Google Maps?', a: 'Create or claim your Google Business Profile, verify it, choose the most accurate main category, and complete the address, hours, phone and services. Then add real photos and ask customers for reviews. Google decides positions mainly on relevance, distance and how well known the business is.' },
+      { q: 'Do I need a website to appear on Google Maps?', a: 'No. A verified profile can appear on Maps without a website. A website still helps, because it confirms your details and lets you appear in normal search results as well.' },
+      { q: 'Can I pay Google for a higher position on Maps?', a: 'No. Google does not sell better local rankings. You can buy ads, which are marked as sponsored, but the normal results cannot be bought.' },
+    ],
   },
   {
     slug: 'whatsapp-business-setup-checklist',
@@ -392,6 +406,7 @@ export const POSTS: Post[] = [
     tag: 'WhatsApp',
     readTime: '5 min read',
     date: '2026-10-21',
+    updated: '2026-12-30',
     excerpt:
       'Ten things to set up in the free WhatsApp Business app so enquiries are answered quickly and nothing gets lost.',
     related: { label: 'See WhatsApp automation', to: '/services/whatsapp-automation/' },
@@ -419,6 +434,12 @@ export const POSTS: Post[] = [
       { h: 'When to go beyond the app' },
       { p: 'If you receive more enquiries than your team can answer, or you want leads logged automatically in a sheet and routed to the right person, that is where an automation system helps. [WhatsApp automation](/services/whatsapp-automation/) is priced after a short scope call, and we will tell you honestly if the free app is enough for you.' },
     ],
+    faqs: [
+      { q: 'Is the WhatsApp Business app free?', a: 'Yes. The WhatsApp Business app is free to download and use for small businesses. The WhatsApp Business Platform, used for automation, is a separate product with its own charges.' },
+      { q: 'Can I use the same number for WhatsApp and WhatsApp Business?', a: 'Not at the same time. A number works on one of the two apps. You can move your existing number to WhatsApp Business, but a separate business number keeps personal and customer chats apart.' },
+      { q: 'What is the difference between the WhatsApp Business app and the API?', a: 'The app is used by hand on a phone and has quick replies, labels and a catalogue. The API, called the WhatsApp Business Platform, connects to software so that replies, lead logging and follow-ups can run automatically for a whole team.' },
+      { q: 'How do I create a click-to-chat link?', a: 'Use https://wa.me/ followed by your full number with country code and no plus sign or spaces, for example https://wa.me/91XXXXXXXXXX. Anyone who opens it starts a chat with you.' },
+    ],
   },
   {
     slug: 'website-checklist-clinic-school-shop',
@@ -428,6 +449,7 @@ export const POSTS: Post[] = [
     tag: 'Website',
     readTime: '6 min read',
     date: '2026-10-21',
+    updated: '2026-12-30',
     excerpt:
       'The pages and details a local clinic, school or shop website needs so visitors find what they came for and contact you.',
     related: { label: 'See website development services', to: '/services/website-development/' },
@@ -466,6 +488,11 @@ export const POSTS: Post[] = [
       { h: 'Next step' },
       { p: 'See what we build for [clinics](/industries/clinics/), [schools and coaching centres](/industries/schools/) and [restaurants and shops](/industries/restaurants/).' },
       { p: 'Most of these businesses are well served by a [single-page site](/services/website-development/) at {{web-single}} or a multi-page site at {{web-multi}}. Send us what you have on WhatsApp and we will tell you which fits.' },
+    ],
+    faqs: [
+      { q: 'What should a small business website include?', a: 'Your business name, address, phone and WhatsApp button on every page, opening hours, a map link, a clear list of services or products, real photos and your registered business details. It should load quickly on a phone.' },
+      { q: 'How many pages does a clinic or shop website need?', a: 'One page is often enough for a single clinic or shop: services, timings, location and contact. Choose several pages when you have different departments, courses or product groups that people search for separately.' },
+      { q: 'Should prices or fees be on the website?', a: 'Showing them usually helps, because people compare before they call. If prices vary, show a starting price or a range and say what changes it. Keep it the same as what your office quotes.' },
     ],
   },
 ]

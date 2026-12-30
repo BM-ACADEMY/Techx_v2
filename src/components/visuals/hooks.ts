@@ -30,9 +30,9 @@ export function prefersReducedMotion() {
   return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-/** Animated count-up once `start` is true. */
+/** Animated count-up once `start` is true. Shows the real figure until then, so the page HTML never says 0. */
 export function useCountUp(target: number, start: boolean, duration = 1600) {
-  const [val, setVal] = useState(0);
+  const [val, setVal] = useState(target);
   useEffect(() => {
     if (!start) return;
     if (prefersReducedMotion()) {

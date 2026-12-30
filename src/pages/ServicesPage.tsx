@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { JsonLd } from '@/components/JsonLd';
 import { PageHero } from '@/components/visuals/PageHero';
 import { HubVisual } from '@/components/visuals/PageVisuals';
 import {
@@ -16,101 +16,86 @@ import {
   HelpCircle,
 } from 'lucide-react';
 import { WhatsAppCTA } from '@/components/WhatsAppCTA';
+import { FAQ } from '@/components/FAQ';
 import { LANDINGS } from '@/data/landings';
 import { LOCATIONS } from '@/data/locations';
-import { formatPrice, getExtrasByGroup } from '@/data/dataLayer';
+import { formatPrice, getExtrasByGroup, getPlanById } from '@/data/dataLayer';
+
+/** Every service page, for the structured data list */
+const SERVICE_LIST: [string, string][] = [
+  ['Website Development', '/services/website-development/'],
+  ['Ecommerce Website Development', '/services/ecommerce-website/'],
+  ['SEO and Google Maps SEO', '/services/seo/'],
+  ['Meta Ads Management', '/services/meta-ads/'],
+  ['Social Media Marketing', '/services/social-media-marketing/'],
+  ['WhatsApp Automation (LeadOS)', '/services/whatsapp-automation/'],
+  ...LANDINGS.map((l): [string, string] => [l.navLabel, `/services/${l.slug}/`]),
+];
+
+const price = (id: string) => formatPrice(getPlanById(id)?.price ?? 0);
+
+const SERVICES_FAQ = [
+  {
+    q: 'What services does BM TechX offer in Pondicherry?',
+    a: 'BM TechX builds custom-coded websites and online stores, and runs Google Maps SEO, Meta Ads, Instagram management and WhatsApp automation. Smaller fixed-price services include digital invitations, verified lead packages, personal branding, catering branding and quick-start add-ons such as a menu QR page.',
+  },
+  {
+    q: 'How much do digital marketing services cost at BM TechX?',
+    a: `Google Maps SEO starts at ${price('seo-starter')} a month, Meta Ads management is ${price('meta-ads')} a month with ad spend paid directly to Meta, and Instagram management starts at ${price('smm-starter')} a month. Websites start at ${price('web-single')} and an online store is ${price('store')}, both one-time. All prices exclude 18% GST.`,
+  },
+  {
+    q: 'Which service should a new local business start with?',
+    a: `Most new local businesses start with a single-page website at ${price('web-single')} and a complete Google Business Profile, so people who search or hear about you can check you and call. If customers search for what you sell, add Google Maps SEO. If you need enquiries within weeks, Meta Ads is usually the better first spend.`,
+  },
+  {
+    q: 'Can I take more than one service together?',
+    a: 'Yes. Combo packages such as website plus ads, or SEO plus social media, start at ₹9,999 a month plus GST. We write the scope and price for you before you pay.',
+  },
+  {
+    q: 'Do you work outside Pondicherry?',
+    a: 'Yes. The office is in Kosapalayam, Puducherry, and we work with businesses in Cuddalore, Villupuram, Chennai, Madurai, Tiruchirappalli and Namakkal. Websites, SEO, ads and automation are delivered remotely. Only photo and video shoots need us on site.',
+  },
+];
 
 interface ServicesPageProps {
   onOpenQuote?: (service?: string) => void;
 }
 
 export function ServicesPage({ onOpenQuote }: ServicesPageProps) {
-  // SEO Title & Breadcrumb Schema Injection
-  useEffect(() => {
-
-    const schemaId = 'services-hub-schema';
-    let scriptTag = document.getElementById(schemaId) as HTMLScriptElement | null;
-    if (!scriptTag) {
-      scriptTag = document.createElement('script');
-      scriptTag.id = schemaId;
-      scriptTag.type = 'application/ld+json';
-      document.head.appendChild(scriptTag);
-    }
-
-    const schemaData = {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Home',
-              item: 'https://bmtechx.in/',
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'Services',
-              item: 'https://bmtechx.in/services/',
-            },
-          ],
-        },
-        {
-          '@type': 'ItemList',
-          name: 'BM TechX Digital Growth Services',
-          description: 'Websites, online stores, SEO, Meta ads, social media and WhatsApp automation with published fixed prices.',
-          itemListElement: [
-            {
-              '@type': 'Service',
-              position: 1,
-              name: 'Website Development',
-              url: 'https://bmtechx.in/services/website-development/',
-            },
-            {
-              '@type': 'Service',
-              position: 2,
-              name: 'Ecommerce Website Development',
-              url: 'https://bmtechx.in/services/ecommerce-website/',
-            },
-            {
-              '@type': 'Service',
-              position: 3,
-              name: 'Search Engine Optimization (SEO)',
-              url: 'https://bmtechx.in/services/seo/',
-            },
-            {
-              '@type': 'Service',
-              position: 4,
-              name: 'Meta Ads Management',
-              url: 'https://bmtechx.in/services/meta-ads/',
-            },
-            {
-              '@type': 'Service',
-              position: 5,
-              name: 'Social Media Marketing',
-              url: 'https://bmtechx.in/services/social-media-marketing/',
-            },
-            {
-              '@type': 'Service',
-              position: 6,
-              name: 'WhatsApp Automation (LeadOS)',
-              url: 'https://bmtechx.in/services/whatsapp-automation/',
-            },
-          ],
-        },
-      ],
-    };
-
-    scriptTag.textContent = JSON.stringify(schemaData);
-
-    return () => {
-      if (scriptTag && scriptTag.parentNode) {
-        scriptTag.parentNode.removeChild(scriptTag);
-      }
-    };
-  }, []);
+  // Structured data, rendered into the page HTML so crawlers read it without JavaScript
+  const schemaData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://bmtechx.in/',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Services',
+            item: 'https://bmtechx.in/services/',
+          },
+        ],
+      },
+      {
+        '@type': 'ItemList',
+        name: 'BM TechX Digital Growth Services',
+        description: 'Websites, online stores, SEO, Meta ads, social media and WhatsApp automation with published fixed prices.',
+        itemListElement: SERVICE_LIST.map(([name, path], i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name,
+          url: `https://bmtechx.in${path}`,
+        })),
+      },
+    ],
+  };
 
   const serviceCatalog = [
     {
@@ -178,7 +163,7 @@ export function ServicesPage({ onOpenQuote }: ServicesPageProps) {
     {
       id: 'meta-ads',
       title: 'Meta & Facebook Ads',
-      price: 'from ₹8,999',
+      price: '₹4,999',
       billing: '/month',
       turnaround: 'Monthly Retainer',
       path: '/services/meta-ads/',
@@ -188,7 +173,7 @@ export function ServicesPage({ onOpenQuote }: ServicesPageProps) {
       description:
         'Targeted Facebook and Instagram advertising delivering phone-verified leads straight to your WhatsApp. You pay ad spend directly to Meta with zero markup.',
       bullets: [
-        'Standard (₹8,999/mo) & Scale (₹14,999/mo) management tiers',
+        'One management plan at ₹4,999/mo, monthly report included',
         'Direct ad spend paid by you to Meta (zero agency markup)',
         'Custom high-converting creatives in Tamil and English',
         'Daily ad budget optimization and audience testing',
@@ -262,7 +247,7 @@ export function ServicesPage({ onOpenQuote }: ServicesPageProps) {
     {
       stage: 'Real Estate / High-Ticket',
       situation: 'Need verified customer phone numbers and high volume of site visits',
-      recommendation: 'Meta Lead Ads (₹8,999/mo) + WhatsApp LeadOS',
+      recommendation: 'Meta Lead Ads (₹4,999/mo) + WhatsApp LeadOS',
       path: '/services/meta-ads/',
     },
     {
@@ -566,6 +551,14 @@ export function ServicesPage({ onOpenQuote }: ServicesPageProps) {
           )}
         </div>
       </section>
+
+      <FAQ
+        items={SERVICES_FAQ}
+        title="Questions about our services"
+        subtitle="What we do, what it costs and where we work."
+      />
+
+      <JsonLd data={schemaData} />
     </div>
   );
 }

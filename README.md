@@ -72,6 +72,15 @@ npm run build
 npm run preview
 ```
 
+The build writes every page's full HTML (text, prices, FAQs, structured data) to `dist/<page>/index.html`,
+plus `404.html`, `sitemap.xml` and `llms.txt`, so search engines and AI assistants can read the site without JavaScript.
+Upload the whole `dist/` folder, including the hidden `.htaccess`.
+
+- Page titles, descriptions and sitemap dates: `src/data/seo-routes.json`. Change `lastmod` only when that page's content changes.
+- Structured data: use `<JsonLd>` (`src/components/JsonLd.tsx`) and `src/lib/schema.ts`, which reads prices from `pricing.json`. Never add it in an effect.
+- `npm run test:pages` checks every built page as a crawler sees it.
+
+
 ---
 
 ## 🌿 Git Branches & Deployment

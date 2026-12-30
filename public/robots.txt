@@ -1,47 +1,29 @@
-# bmtechx.in — robots.txt
-# Deploy to https://bmtechx.in/robots.txt
+# bmtechx.in robots.txt
+# Every crawler may read every public page. The named groups below state that explicitly for
+# search engines and AI assistants. (A named bot reads only its own group, not the * group.)
 
-# --- Search engines ---
+# --- Search engines (Googlebot also feeds AI Overviews and AI Mode) ---
 User-agent: Googlebot
-Allow: /
-
 User-agent: Bingbot
+User-agent: Applebot
+User-agent: DuckDuckBot
 Allow: /
 
-# --- AI search & answer engines ---
-User-agent: GPTBot
-Allow: /
-
+# --- AI search: these decide whether ChatGPT, Claude and Perplexity can cite us ---
 User-agent: OAI-SearchBot
-Allow: /
-
 User-agent: ChatGPT-User
-Allow: /
-
+User-agent: Claude-SearchBot
+User-agent: Claude-User
 User-agent: PerplexityBot
+User-agent: Perplexity-User
 Allow: /
 
+# --- AI training and grounding: optional for visibility, allowed by choice ---
+User-agent: GPTBot
 User-agent: ClaudeBot
-Allow: /
-
-User-agent: Claude-Web
-Allow: /
-
 User-agent: Google-Extended
-Allow: /
-
-# --- Common Crawl ---
+User-agent: Applebot-Extended
 User-agent: CCBot
-Allow: /
-
-# --- SEO tools ---
-User-agent: AhrefsBot
-Allow: /
-
-User-agent: SemrushBot
-Allow: /
-
-User-agent: Screaming Frog SEO Spider
 Allow: /
 
 # --- Everything else ---
@@ -49,7 +31,5 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /staging/
-Disallow: /*?utm_
-Disallow: /thank-you/
 
 Sitemap: https://bmtechx.in/sitemap.xml
