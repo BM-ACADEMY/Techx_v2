@@ -4,6 +4,8 @@ import { HubVisual } from '@/components/visuals/PageVisuals';
 import { ArrowRight, Check, ChevronRight, X } from 'lucide-react'
 import { EmailCTA } from '@/components/EmailCTA'
 import { WhatsAppCTA } from '@/components/WhatsAppCTA'
+import { JsonLd } from '@/components/JsonLd'
+import { breadcrumbSchema, graph, serviceSchema } from '@/lib/schema'
 import { FAQ } from '@/components/FAQ'
 import { ExtraCard } from '@/components/ExtraCard'
 import { SlotsBanner } from '@/components/SlotsBanner'
@@ -18,6 +20,17 @@ export function ServicePage() {
   const plans = getExtrasByGroup(page.group)
   const cols = plans.length >= 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2'
   const others = LANDINGS.filter((l) => l.slug !== page.slug)
+  const path = `/services/${page.slug}/`
+  const schema = graph(
+    breadcrumbSchema(['Services', '/services/'], [page.navLabel, path]),
+    serviceSchema({
+      path,
+      name: page.navLabel,
+      description: page.answer,
+      catalogName: `${page.navLabel} plans`,
+      planIds: plans.map((p) => p.id),
+    }),
+  )
 
   return (
     <div className="space-y-16 sm:space-y-24 py-12 px-4 sm:px-6 max-w-7xl mx-auto">
@@ -94,6 +107,7 @@ export function ServicePage() {
         {page.related.map((r) => (<Link key={r.to} to={r.to} className="font-bold text-bm-navy hover:underline">{r.label}</Link>))}
         {others.map((o) => (<Link key={o.slug} to={`/services/${o.slug}/`} className="font-bold text-bm-navy hover:underline">{o.navLabel}</Link>))}
       </nav>
+      <JsonLd data={schema} />
     </div>
   )
 }

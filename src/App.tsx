@@ -1,5 +1,5 @@
 import { useState, lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { MessageSquare, Loader2 } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
 import { TrustFooter } from '@/components/TrustFooter';
@@ -66,7 +66,7 @@ export function App() {
   };
 
   return (
-    <BrowserRouter>
+    <>
       <ScrollToTop />
       <ScrollReveal />
       <RouteSeo />
@@ -145,7 +145,7 @@ export function App() {
         {/* Sticky Bottom Action Bar for Mobile */}
         <StickyMobileCTA />
       </div>
-    </BrowserRouter>
+    </>
   );
 }
 

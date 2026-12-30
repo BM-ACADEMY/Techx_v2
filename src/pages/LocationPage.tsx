@@ -2,6 +2,8 @@ import { Link, useParams } from 'react-router-dom'
 import { ArrowRight, Check, ChevronRight, MapPin } from 'lucide-react'
 import { EmailCTA } from '@/components/EmailCTA'
 import { WhatsAppCTA } from '@/components/WhatsAppCTA'
+import { JsonLd } from '@/components/JsonLd'
+import { breadcrumbSchema, graph, serviceSchema } from '@/lib/schema'
 import { FAQ } from '@/components/FAQ'
 import { getLocation, LOCATIONS } from '@/data/locations'
 import { formatPrice, getPlanById } from '@/data/dataLayer'
@@ -20,6 +22,18 @@ export function LocationPage() {
   if (!loc) return <NotFoundPage />
 
   const others = LOCATIONS.filter((l) => l.slug !== loc.slug)
+  const path = `/locations/${loc.slug}/`
+  const schema = graph(
+    breadcrumbSchema(['Services', '/services/'], [loc.city, path]),
+    serviceSchema({
+      path,
+      name: `Website development and digital marketing in ${loc.city}`,
+      description: loc.answer,
+      cities: [loc.city],
+      catalogName: `Published prices for ${loc.city} businesses`,
+      planIds: SERVICES.map((s) => s.id),
+    }),
+  )
 
   return (
     <div className="space-y-16 sm:space-y-24 py-12 px-4 sm:px-6 max-w-7xl mx-auto">
@@ -174,6 +188,7 @@ export function LocationPage() {
           </Link>
         ))}
       </nav>
+      <JsonLd data={schema} />
     </div>
   )
 }

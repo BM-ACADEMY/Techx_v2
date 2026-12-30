@@ -1,2 +1,5 @@
-# Netlify / Cloudflare Pages: serve the app for any unknown path
-/*    /index.html   200
+# Netlify / Cloudflare Pages. Every page is a real file, so unknown paths are real 404s.
+/services/ecommerce/*   /services/ecommerce-website/   301
+/locations              /services/                     301
+/industries             /services/                     301
+/*                      /404.html                      404

@@ -1,4 +1,5 @@
-import { useEffect } from 'react';
+import { JsonLd, ORG_ID } from '@/components/JsonLd';
+import { offerCatalog } from '@/lib/schema';
 import { Link } from 'react-router-dom';
 import { PageHero } from '@/components/visuals/PageHero';
 import { AdsVisual } from '@/components/visuals/PageVisuals';
@@ -20,93 +21,53 @@ interface MetaAdsPageProps {
 }
 
 export function MetaAdsPage({ onOpenQuote }: MetaAdsPageProps) {
-  // SEO Metadata & Schema Injection
-  useEffect(() => {
-
-    const schemaId = 'meta-ads-schema';
-    let scriptTag = document.getElementById(schemaId) as HTMLScriptElement | null;
-    if (!scriptTag) {
-      scriptTag = document.createElement('script');
-      scriptTag.id = schemaId;
-      scriptTag.type = 'application/ld+json';
-      document.head.appendChild(scriptTag);
-    }
-
-    const schemaData = {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Home',
-              item: 'https://bmtechx.in/',
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'Services',
-              item: 'https://bmtechx.in/services/',
-            },
-            {
-              '@type': 'ListItem',
-              position: 3,
-              name: 'Meta Ads',
-              item: 'https://bmtechx.in/services/meta-ads/',
-            },
-          ],
-        },
-        {
-          '@type': 'Service',
-          name: 'Facebook & Meta Ads Management in Pondicherry',
-          serviceType: 'Performance Marketing & Paid Social',
-          description:
-            'Meta ads managed for Rs 4,999 a month plus your ad spend. Leads delivered to WhatsApp. Real cost-per-lead data from campaigns across Tamil Nadu.',
-          provider: {
-            '@type': 'Organization',
-            name: 'BM TechX',
-            url: 'https://bmtechx.in',
+  // Structured data, rendered into the page HTML so crawlers read it without JavaScript
+  const schemaData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://bmtechx.in/',
           },
-          areaServed: [
-            { '@type': 'City', name: 'Puducherry' },
-            { '@type': 'City', name: 'Cuddalore' },
-            { '@type': 'City', name: 'Villupuram' },
-            { '@type': 'City', name: 'Madurai' },
-            { '@type': 'City', name: 'Trichy' },
-            { '@type': 'City', name: 'Namakkal' },
-            { '@type': 'State', name: 'Tamil Nadu' },
-          ],
-          hasOfferCatalog: {
-            '@type': 'OfferCatalog',
-            name: 'Meta Ads Management Plans',
-            itemListElement: [
-              {
-                '@type': 'Offer',
-                itemOffered: {
-                  '@type': 'Service',
-                  name: 'Meta Ads Management',
-                  description:
-                    'Monthly performance advertising management with creative direction, pixel setup, and real-time WhatsApp lead delivery.',
-                },
-                price: 4999,
-                priceCurrency: 'INR',
-              },
-            ],
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Services',
+            item: 'https://bmtechx.in/services/',
           },
-        },
-      ],
-    };
-
-    scriptTag.textContent = JSON.stringify(schemaData);
-
-    return () => {
-      if (scriptTag && scriptTag.parentNode) {
-        scriptTag.parentNode.removeChild(scriptTag);
-      }
-    };
-  }, []);
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: 'Meta Ads',
+            item: 'https://bmtechx.in/services/meta-ads/',
+          },
+        ],
+      },
+      {
+        '@type': 'Service',
+        name: 'Facebook & Meta Ads Management in Pondicherry',
+        serviceType: 'Performance Marketing & Paid Social',
+        description:
+          'Meta ads managed for Rs 4,999 a month plus your ad spend. Leads delivered to WhatsApp. Real cost-per-lead data from campaigns across Tamil Nadu.',
+        provider: { '@id': ORG_ID },
+        areaServed: [
+          { '@type': 'City', name: 'Puducherry' },
+          { '@type': 'City', name: 'Cuddalore' },
+          { '@type': 'City', name: 'Villupuram' },
+          { '@type': 'City', name: 'Madurai' },
+          { '@type': 'City', name: 'Trichy' },
+          { '@type': 'City', name: 'Namakkal' },
+          { '@type': 'State', name: 'Tamil Nadu' },
+        ],
+        hasOfferCatalog: offerCatalog('Meta Ads Management Plans', ['meta-ads']),
+      },
+    ],
+  };
 
   const metaAdsFaqs = [
     {
@@ -487,6 +448,8 @@ export function MetaAdsPage({ onOpenQuote }: MetaAdsPageProps) {
           )}
         </div>
       </section>
+
+      <JsonLd data={schemaData} />
     </div>
   );
 }

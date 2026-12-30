@@ -1,6 +1,7 @@
-import { useState, useEffect, useId } from 'react';
+import { useState, useId } from 'react';
 import { ChevronDown, HelpCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { JsonLd } from '@/components/JsonLd';
 
 export interface FAQItem {
   q: string;
@@ -23,41 +24,16 @@ export function FAQ({
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const baseId = useId();
 
-  // Automatic FAQPage Schema Injection (COMPONENT-CONTRACT.md)
-  useEffect(() => {
-    if (!items || items.length === 0) return;
-
-    const schemaId = `faqpage-schema-${baseId.replace(/[^a-zA-Z0-9]/g, '')}`;
-    let scriptTag = document.getElementById(schemaId) as HTMLScriptElement | null;
-
-    if (!scriptTag) {
-      scriptTag = document.createElement('script');
-      scriptTag.id = schemaId;
-      scriptTag.type = 'application/ld+json';
-      document.head.appendChild(scriptTag);
-    }
-
-    const faqSchema = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: items.map((item) => ({
-        '@type': 'Question',
-        name: item.q,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: item.a,
-        },
-      })),
-    };
-
-    scriptTag.textContent = JSON.stringify(faqSchema);
-
-    return () => {
-      if (scriptTag && scriptTag.parentNode) {
-        scriptTag.parentNode.removeChild(scriptTag);
-      }
-    };
-  }, [items, baseId]);
+  // FAQPage structured data (COMPONENT-CONTRACT.md), part of the page HTML
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  };
 
   const toggleItem = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);
@@ -112,20 +88,21 @@ export function FAQ({
                 </div>
               </button>
 
-              {isOpen && (
-                <div
-                  id={answerId}
-                  role="region"
-                  aria-labelledby={questionId}
-                  className="px-6 pb-6 text-sm text-slate-700 leading-relaxed border-t border-[#F1F5F9] pt-4 animate-in fade-in duration-200"
-                >
-                  {item.a}
-                </div>
-              )}
+              {/* Always in the HTML (only hidden when closed) so search and AI crawlers can read every answer */}
+              <div
+                id={answerId}
+                role="region"
+                aria-labelledby={questionId}
+                hidden={!isOpen}
+                className="px-6 pb-6 text-sm text-slate-700 leading-relaxed border-t border-[#F1F5F9] pt-4 animate-in fade-in duration-200"
+              >
+                {item.a}
+              </div>
             </div>
           );
         })}
       </div>
+      {items.length > 0 && <JsonLd data={faqSchema} />}
     </section>
   );
 }

@@ -27,18 +27,19 @@ export function RouteSeo() {
     const route = routes.find((r) => r.path === clean)
     const url = `${ORIGIN}${clean === '/' ? '/' : `${clean}/`}`
 
+    if (!route) {
+      // Unknown URL (404 page): keep it out of the index and point it at no other page
+      document.title = 'Page Not Found (404) | BM TechX'
+      setMeta('meta[name="robots"]', 'name', 'robots', 'noindex, follow')
+      document.head.querySelector('link[rel="canonical"]')?.remove()
+      return
+    }
+
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
     if (!canonical) {
       canonical = document.createElement('link')
       canonical.rel = 'canonical'
       document.head.appendChild(canonical)
-    }
-
-    if (!route) {
-      // Unknown URL (404 page): keep it out of the index
-      document.title = 'Page Not Found (404) | BM TechX'
-      setMeta('meta[name="robots"]', 'name', 'robots', 'noindex, follow')
-      return
     }
 
     setMeta('meta[name="robots"]', 'name', 'robots', 'index, follow, max-image-preview:large')

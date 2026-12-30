@@ -1,4 +1,6 @@
-import { useEffect, useMemo } from 'react';
+import { useMemo } from 'react';
+import { JsonLd, ORG_ID } from '@/components/JsonLd';
+import { breadcrumbSchema, graph } from '@/lib/schema';
 import { Link, useSearchParams } from 'react-router-dom';
 import { CalendarDays, ChevronRight, Clock, Layers, MapPin, MessageSquare, Sparkles, Star, type LucideIcon } from 'lucide-react';
 import { WhatsAppCTA } from '@/components/WhatsAppCTA';
@@ -103,33 +105,26 @@ function Featured({ post }: { post: Post }) {
 export function BlogPage() {
   const [params, setParams] = useSearchParams();
 
-  useEffect(() => {
-    const blogSchema = {
-      '@context': 'https://schema.org',
+  const schemaData = graph(
+    breadcrumbSchema(['Blog', '/blog/']),
+    {
       '@type': 'Blog',
       '@id': 'https://bmtechx.in/blog/#blog',
       name: 'BM TechX Guides',
-      url: 'https://bmtechx.in/blog',
+      url: 'https://bmtechx.in/blog/',
       description: 'Straight answers about digital marketing, web engineering benchmarks and real costs in India.',
-      publisher: { '@type': 'Organization', name: 'BM TechX', legalName: 'Afra Ventures Private Limited', url: 'https://bmtechx.in' },
+      publisher: { '@id': ORG_ID },
       blogPost: POSTS.map((post) => ({
         '@type': 'BlogPosting',
         headline: post.title,
         description: post.description,
         datePublished: post.date,
         url: `https://bmtechx.in/blog/${post.slug}/`,
-        author: { '@type': 'Organization', name: 'BM TechX' },
+        dateModified: post.updated ?? post.date,
+        author: { '@id': ORG_ID },
       })),
-    };
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.id = 'blog-schema';
-    script.text = JSON.stringify(blogSchema);
-    document.head.appendChild(script);
-    return () => {
-      document.getElementById('blog-schema')?.remove();
-    };
-  }, []);
+    },
+  );
 
   const sorted = useMemo(() => [...POSTS].sort((a, b) => b.date.localeCompare(a.date)), []);
   const months = useMemo(() => {
@@ -221,6 +216,8 @@ export function BlogPage() {
           />
         </div>
       </section>
+
+      <JsonLd data={schemaData} />
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { JsonLd, ORG_ID } from '@/components/JsonLd';
 import { Link } from 'react-router-dom';
 import { PageHero } from '@/components/visuals/PageHero';
 import { WhatsAppPhone } from '@/components/visuals/PageVisuals';
@@ -96,74 +97,50 @@ export function WhatsAppAutomationPage({ onOpenQuote }: WhatsAppAutomationPagePr
   const [isTyping, setIsTyping] = useState<boolean>(false);
   const [autoPlay, setAutoPlay] = useState<boolean>(true);
 
-  // SEO Metadata & Schema Injection
-  useEffect(() => {
-
-    const schemaId = 'wa-auto-schema';
-    let scriptTag = document.getElementById(schemaId) as HTMLScriptElement | null;
-    if (!scriptTag) {
-      scriptTag = document.createElement('script');
-      scriptTag.id = schemaId;
-      scriptTag.type = 'application/ld+json';
-      document.head.appendChild(scriptTag);
-    }
-
-    const schemaData = {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Home',
-              item: 'https://bmtechx.in/',
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'Services',
-              item: 'https://bmtechx.in/services/',
-            },
-            {
-              '@type': 'ListItem',
-              position: 3,
-              name: 'WhatsApp Automation',
-              item: 'https://bmtechx.in/services/whatsapp-automation/',
-            },
-          ],
-        },
-        {
-          '@type': 'Service',
-          name: 'WhatsApp Automation for Business',
-          serviceType: 'Business Workflow Automation & CRM',
-          description:
-            'A WhatsApp assistant that answers every enquiry in minutes and follows up until they reply. Built on the same system we run our own agency on.',
-          provider: {
-            '@type': 'Organization',
-            name: 'BM TechX',
-            url: 'https://bmtechx.in',
+  // Structured data, rendered into the page HTML so crawlers read it without JavaScript
+  const schemaData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://bmtechx.in/',
           },
-          areaServed: [
-            { '@type': 'City', name: 'Puducherry' },
-            { '@type': 'City', name: 'Cuddalore' },
-            { '@type': 'City', name: 'Villupuram' },
-            { '@type': 'City', name: 'Chennai' },
-            { '@type': 'State', name: 'Tamil Nadu' },
-          ],
-        },
-      ],
-    };
-
-    scriptTag.textContent = JSON.stringify(schemaData);
-
-    return () => {
-      if (scriptTag && scriptTag.parentNode) {
-        scriptTag.parentNode.removeChild(scriptTag);
-      }
-    };
-  }, []);
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Services',
+            item: 'https://bmtechx.in/services/',
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: 'WhatsApp Automation',
+            item: 'https://bmtechx.in/services/whatsapp-automation/',
+          },
+        ],
+      },
+      {
+        '@type': 'Service',
+        name: 'WhatsApp Automation for Business',
+        serviceType: 'Business Workflow Automation & CRM',
+        description:
+          'A WhatsApp assistant that answers every enquiry in minutes and follows up until they reply. Built on the same system we run our own agency on.',
+        provider: { '@id': ORG_ID },
+        areaServed: [
+          { '@type': 'City', name: 'Puducherry' },
+          { '@type': 'City', name: 'Cuddalore' },
+          { '@type': 'City', name: 'Villupuram' },
+          { '@type': 'City', name: 'Chennai' },
+          { '@type': 'State', name: 'Tamil Nadu' },
+        ],
+      },
+    ],
+  };
 
   // GSAP Entrance & Tech Glow Animations
   useEffect(() => {
@@ -1012,6 +989,8 @@ export function WhatsAppAutomationPage({ onOpenQuote }: WhatsAppAutomationPagePr
           )}
         </div>
       </section>
+
+      <JsonLd data={schemaData} />
     </div>
   );
 }

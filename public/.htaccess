@@ -1,7 +1,7 @@
 # BM TechX on Hostinger (Apache / LiteSpeed). Upload this file with the build.
 Options -Indexes
 DirectoryIndex index.html
-ErrorDocument 404 /index.html
+ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
@@ -25,8 +25,10 @@ RewriteCond %{THE_REQUEST} \s/+pricing\.html[\s?]
 RewriteRule ^pricing\.html$ /pricing/ [L,R=301]
 RewriteCond %{THE_REQUEST} \s/+(seo|local|small|onpage|offpage|competitor|technical)\.html[\s?]
 RewriteRule ^(seo|local|small|onpage|offpage|competitor|technical)\.html$ /services/seo/ [L,R=301]
-RewriteCond %{THE_REQUEST} \s/+webdesign\.html[\s?]
-RewriteRule ^webdesign\.html$ /services/website-development/ [L,R=301]
+RewriteCond %{THE_REQUEST} \s/+(ecommerce|e-commerce)\.html[\s?]
+RewriteRule ^(ecommerce|e-commerce)\.html$ /services/ecommerce-website/ [L,R=301]
+RewriteCond %{THE_REQUEST} \s/+(webdesign|webdev)\.html[\s?]
+RewriteRule ^(webdesign|webdev)\.html$ /services/website-development/ [L,R=301]
 RewriteCond %{THE_REQUEST} \s/+(socialmedia|smo|facebook|instagram|youtube|pinterest|linkedin|twitter)\.html[\s?]
 RewriteRule ^(socialmedia|smo|facebook|instagram|youtube|pinterest|linkedin|twitter)\.html$ /services/social-media-marketing/ [L,R=301]
 RewriteCond %{THE_REQUEST} \s/+(googleads|googlesearch)\.html[\s?]
@@ -35,11 +37,12 @@ RewriteCond %{THE_REQUEST} \s/+blog/seo-services-pondicherry\.html[\s?]
 RewriteRule ^blog/seo-services-pondicherry\.html$ /services/seo/ [L,R=301]
 RewriteCond %{THE_REQUEST} \s/+blog/[^\s]+\.html[\s?]
 RewriteRule ^blog/.+\.html$ /blog/ [L,R=301]
-RewriteCond %{THE_REQUEST} \s/+[^/\s]+\.html[\s?]
+RewriteCond %{THE_REQUEST} \s/+(?!404\.html)[^/\s]+\.html[\s?]
 RewriteRule ^[^/]+\.html$ /services/ [L,R=301]
 
 # 3. Folders that are not pages
 RewriteRule ^(locations|industries)/?$ /services/ [L,R=301]
+RewriteRule ^services/ecommerce/?$ /services/ecommerce-website/ [L,R=301]
 
 # 3b. Pages are folders: add the missing trailing slash (permanent), so
 #     /services/seo and /services/seo/ never compete. Matches the canonicals.
@@ -48,10 +51,8 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME}/index.html -f
 RewriteRule ^(.+)$ https://bmtechx.in/$1/ [L,R=301]
 
-# 4. Any other path that is not a real file or folder: serve the app (it shows its own 404)
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ /index.html [L]
+# 4. Every page is a real folder with its own index.html, so any other path is a real 404:
+#    Apache answers with /404.html and status 404 (never the home page with status 200).
 </IfModule>
 
 <IfModule mod_deflate.c>

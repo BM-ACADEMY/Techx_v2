@@ -1,5 +1,6 @@
-import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { JsonLd, ORG_ID } from '@/components/JsonLd';
+import { offerCatalog } from '@/lib/schema';
 import { PageHero } from '@/components/visuals/PageHero';
 import { SocialVisual } from '@/components/visuals/PageVisuals';
 import {
@@ -22,110 +23,51 @@ interface SocialMediaPageProps {
 }
 
 export function SocialMediaPage({ onOpenQuote }: SocialMediaPageProps) {
-  // SEO Metadata & Schema Injection
-  useEffect(() => {
-
-    const schemaId = 'smm-service-schema';
-    let scriptTag = document.getElementById(schemaId) as HTMLScriptElement | null;
-    if (!scriptTag) {
-      scriptTag = document.createElement('script');
-      scriptTag.id = schemaId;
-      scriptTag.type = 'application/ld+json';
-      document.head.appendChild(scriptTag);
-    }
-
-    const schemaData = {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Home',
-              item: 'https://bmtechx.in/',
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'Services',
-              item: 'https://bmtechx.in/services/',
-            },
-            {
-              '@type': 'ListItem',
-              position: 3,
-              name: 'Social Media Marketing',
-              item: 'https://bmtechx.in/services/social-media-marketing/',
-            },
-          ],
-        },
-        {
-          '@type': 'Service',
-          name: 'Social Media Management in Pondicherry',
-          serviceType: 'Social Media Marketing & Management',
-          description:
-            'Instagram managed from Rs 7,999 a month. Content, posting, replies and reporting that leads with enquiries instead of reach and impressions.',
-          provider: {
-            '@type': 'Organization',
-            name: 'BM TechX',
-            url: 'https://bmtechx.in',
+  // Structured data, rendered into the page HTML so crawlers read it without JavaScript
+  const schemaData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://bmtechx.in/',
           },
-          areaServed: [
-            { '@type': 'City', name: 'Puducherry' },
-            { '@type': 'City', name: 'Cuddalore' },
-            { '@type': 'City', name: 'Villupuram' },
-            { '@type': 'City', name: 'Chennai' },
-            { '@type': 'State', name: 'Tamil Nadu' },
-          ],
-          hasOfferCatalog: {
-            '@type': 'OfferCatalog',
-            name: 'Social Media Management Plans',
-            itemListElement: [
-              {
-                '@type': 'Offer',
-                itemOffered: {
-                  '@type': 'Service',
-                  name: 'Starter Instagram management',
-                  description: '6 Reels, 4 carousel posts and 12 Stories a month, comment replies Mon to Sat, monthly report.',
-                },
-                price: 7999,
-                priceCurrency: 'INR',
-              },
-              {
-                '@type': 'Offer',
-                itemOffered: {
-                  '@type': 'Service',
-                  name: 'Growth Instagram management',
-                  description: '10 Reels (1 mobile shoot), 6 carousel posts, 20 Stories, comment and DM replies, 1 local collaboration post, monthly plan and report.',
-                },
-                price: 12999,
-                priceCurrency: 'INR',
-              },
-              {
-                '@type': 'Offer',
-                itemOffered: {
-                  '@type': 'Service',
-                  name: 'Business Instagram management',
-                  description: '15 Reels (2 mobile shoots), 8 carousel posts, 30 Stories, full inbox management, local Facebook Group posting, Google Maps SEO Starter included, monthly strategy call.',
-                },
-                price: 19999,
-                priceCurrency: 'INR',
-              },
-            ],
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Services',
+            item: 'https://bmtechx.in/services/',
           },
-        },
-      ],
-    };
-
-    scriptTag.textContent = JSON.stringify(schemaData);
-
-    return () => {
-      if (scriptTag && scriptTag.parentNode) {
-        scriptTag.parentNode.removeChild(scriptTag);
-      }
-    };
-  }, []);
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: 'Social Media Marketing',
+            item: 'https://bmtechx.in/services/social-media-marketing/',
+          },
+        ],
+      },
+      {
+        '@type': 'Service',
+        name: 'Social Media Management in Pondicherry',
+        serviceType: 'Social Media Marketing & Management',
+        description:
+          'Instagram managed from Rs 7,999 a month. Content, posting, replies and reporting that leads with enquiries instead of reach and impressions.',
+        provider: { '@id': ORG_ID },
+        areaServed: [
+          { '@type': 'City', name: 'Puducherry' },
+          { '@type': 'City', name: 'Cuddalore' },
+          { '@type': 'City', name: 'Villupuram' },
+          { '@type': 'City', name: 'Chennai' },
+          { '@type': 'State', name: 'Tamil Nadu' },
+        ],
+        hasOfferCatalog: offerCatalog('Social Media Management Plans', ['smm-starter', 'smm-growth', 'smm-business']),
+      },
+    ],
+  };
 
   const smmFaqs = [
     {
@@ -366,6 +308,8 @@ export function SocialMediaPage({ onOpenQuote }: SocialMediaPageProps) {
           )}
         </div>
       </section>
+
+      <JsonLd data={schemaData} />
     </div>
   );
 }

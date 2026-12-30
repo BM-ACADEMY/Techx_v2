@@ -60,12 +60,12 @@ function useStep(n: number, ms: number, hold = 1) {
 /* Services hub: six services orbiting the brand                       */
 /* ------------------------------------------------------------------ */
 const HUB = [
-  { Icon: Layers, label: 'Websites', to: '/services/website-development' },
-  { Icon: ShoppingBag, label: 'Online store', to: '/services/ecommerce-website' },
-  { Icon: Search, label: 'SEO', to: '/services/seo' },
-  { Icon: Target, label: 'Meta Ads', to: '/services/meta-ads' },
-  { Icon: Share2, label: 'Social', to: '/services/social-media-marketing' },
-  { Icon: Bot, label: 'WhatsApp', to: '/services/whatsapp-automation' },
+  { Icon: Layers, label: 'Websites', to: '/services/website-development/' },
+  { Icon: ShoppingBag, label: 'Online store', to: '/services/ecommerce-website/' },
+  { Icon: Search, label: 'SEO', to: '/services/seo/' },
+  { Icon: Target, label: 'Meta Ads', to: '/services/meta-ads/' },
+  { Icon: Share2, label: 'Social', to: '/services/social-media-marketing/' },
+  { Icon: Bot, label: 'WhatsApp', to: '/services/whatsapp-automation/' },
 ];
 
 export function HubVisual() {

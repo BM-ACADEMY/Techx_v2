@@ -1,5 +1,6 @@
-import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { JsonLd, ORG_ID } from '@/components/JsonLd';
+import { offerCatalog } from '@/lib/schema';
 import { PageHero } from '@/components/visuals/PageHero';
 import { StoreVisual } from '@/components/visuals/PageVisuals';
 import {
@@ -23,90 +24,50 @@ interface EcommercePageProps {
 }
 
 export function EcommercePage({ onOpenQuote }: EcommercePageProps) {
-  // SEO Metadata & Schema Injection
-  useEffect(() => {
-
-    const schemaId = 'ecom-schema';
-    let scriptTag = document.getElementById(schemaId) as HTMLScriptElement | null;
-    if (!scriptTag) {
-      scriptTag = document.createElement('script');
-      scriptTag.id = schemaId;
-      scriptTag.type = 'application/ld+json';
-      document.head.appendChild(scriptTag);
-    }
-
-    const schemaData = {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Home',
-              item: 'https://bmtechx.in/',
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'Services',
-              item: 'https://bmtechx.in/services/',
-            },
-            {
-              '@type': 'ListItem',
-              position: 3,
-              name: 'Ecommerce Website',
-              item: 'https://bmtechx.in/services/ecommerce-website/',
-            },
-          ],
-        },
-        {
-          '@type': 'Service',
-          name: 'Online Store Development in Pondicherry',
-          serviceType: 'Ecommerce Web Development',
-          description:
-            'Sell online for Rs 9,999 — unlimited products, payment gateway, no yearly renewal fee. Live in 7-10 working days.',
-          provider: {
-            '@type': 'Organization',
-            name: 'BM TechX',
-            url: 'https://bmtechx.in',
+  // Structured data, rendered into the page HTML so crawlers read it without JavaScript
+  const schemaData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://bmtechx.in/',
           },
-          areaServed: [
-            { '@type': 'City', name: 'Puducherry' },
-            { '@type': 'City', name: 'Cuddalore' },
-            { '@type': 'City', name: 'Villupuram' },
-            { '@type': 'State', name: 'Tamil Nadu' },
-          ],
-          hasOfferCatalog: {
-            '@type': 'OfferCatalog',
-            name: 'Online Store Plan',
-            itemListElement: [
-              {
-                '@type': 'Offer',
-                itemOffered: {
-                  '@type': 'Service',
-                  name: 'Complete Online Store',
-                  description:
-                    'Independent custom ecommerce website with Razorpay payment gateway, unlimited products, and zero yearly software renewal fee.',
-                },
-                price: 9999,
-                priceCurrency: 'INR',
-              },
-            ],
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Services',
+            item: 'https://bmtechx.in/services/',
           },
-        },
-      ],
-    };
-
-    scriptTag.textContent = JSON.stringify(schemaData);
-
-    return () => {
-      if (scriptTag && scriptTag.parentNode) {
-        scriptTag.parentNode.removeChild(scriptTag);
-      }
-    };
-  }, []);
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: 'Ecommerce Website',
+            item: 'https://bmtechx.in/services/ecommerce-website/',
+          },
+        ],
+      },
+      {
+        '@type': 'Service',
+        name: 'Online Store Development in Pondicherry',
+        serviceType: 'Ecommerce Web Development',
+        description:
+          'Sell online for Rs 9,999 — unlimited products, payment gateway, no yearly renewal fee. Live in 7-10 working days.',
+        provider: { '@id': ORG_ID },
+        areaServed: [
+          { '@type': 'City', name: 'Puducherry' },
+          { '@type': 'City', name: 'Cuddalore' },
+          { '@type': 'City', name: 'Villupuram' },
+          { '@type': 'State', name: 'Tamil Nadu' },
+        ],
+        hasOfferCatalog: offerCatalog('Online Store Plan', ['store']),
+      },
+    ],
+  };
 
   const ecomFaqs = [
     {
@@ -514,6 +475,8 @@ export function EcommercePage({ onOpenQuote }: EcommercePageProps) {
           )}
         </div>
       </section>
+
+      <JsonLd data={schemaData} />
     </div>
   );
 }

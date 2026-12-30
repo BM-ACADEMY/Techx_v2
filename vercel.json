@@ -61,6 +61,16 @@
       "permanent": true
     },
     {
+      "source": "/webdev.html",
+      "destination": "/services/website-development/",
+      "permanent": true
+    },
+    {
+      "source": "/ecommerce.html",
+      "destination": "/services/ecommerce-website/",
+      "permanent": true
+    },
+    {
       "source": "/socialmedia.html",
       "destination": "/services/social-media-marketing/",
       "permanent": true
@@ -126,15 +136,25 @@
       "permanent": true
     },
     {
-      "source": "/:slug.html",
+      "source": "/:slug((?!404).*).html",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/services/ecommerce/",
+      "destination": "/services/ecommerce-website/",
+      "permanent": true
+    },
+    {
+      "source": "/locations/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/industries/",
       "destination": "/services/",
       "permanent": true
     }
   ],
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
-  ]
+  "trailingSlash": true
 }

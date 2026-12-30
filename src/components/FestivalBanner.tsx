@@ -64,10 +64,10 @@ export function FestivalBanner() {
   return (
     <div className="bg-[#FFE600]/10 border-b border-[#FFE600]/30 text-sm" role="region" aria-label={`${festival.name} greeting`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-3">
-        <Sparkles className="w-4 h-4 text-[#FFE600] shrink-0" aria-hidden="true" />
-        <p className="flex-1 text-[#F8FAFC] leading-snug">
+        <Sparkles className="w-4 h-4 text-[#8A6D00] shrink-0" aria-hidden="true" />
+        <p className="flex-1 text-[#0A0B0E] leading-snug">
           <span className="font-semibold">{festival.greeting}</span>
-          {offer && <span className="text-[#F8FAFC]/80"> {offer.text}</span>}
+          {offer && <span className="text-[#0A0B0E]/80"> {offer.text}</span>}
         </p>
         {offer && (
           <WhatsAppCTA
@@ -80,7 +80,7 @@ export function FestivalBanner() {
             className="shrink-0"
           />
         )}
-        <button type="button" onClick={close} aria-label="Close greeting" className="shrink-0 p-1 text-[#F8FAFC]/60 hover:text-[#F8FAFC]">
+        <button type="button" onClick={close} aria-label="Close greeting" className="shrink-0 p-1 text-[#0A0B0E]/60 hover:text-[#0A0B0E]">
           <X className="w-4 h-4" />
         </button>
       </div>

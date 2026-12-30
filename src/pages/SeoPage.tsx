@@ -1,4 +1,5 @@
-import { useEffect } from 'react';
+import { JsonLd, ORG_ID } from '@/components/JsonLd';
+import { offerCatalog } from '@/lib/schema';
 import { Link } from 'react-router-dom';
 import { PageHero } from '@/components/visuals/PageHero';
 import { SeoVisual } from '@/components/visuals/PageVisuals';
@@ -22,111 +23,52 @@ interface SeoPageProps {
 }
 
 export function SeoPage({ onOpenQuote }: SeoPageProps) {
-  // SEO Metadata & Schema Injection
-  useEffect(() => {
-
-    const schemaId = 'seo-service-schema';
-    let scriptTag = document.getElementById(schemaId) as HTMLScriptElement | null;
-    if (!scriptTag) {
-      scriptTag = document.createElement('script');
-      scriptTag.id = schemaId;
-      scriptTag.type = 'application/ld+json';
-      document.head.appendChild(scriptTag);
-    }
-
-    const schemaData = {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Home',
-              item: 'https://bmtechx.in/',
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'Services',
-              item: 'https://bmtechx.in/services/',
-            },
-            {
-              '@type': 'ListItem',
-              position: 3,
-              name: 'SEO Services',
-              item: 'https://bmtechx.in/services/seo/',
-            },
-          ],
-        },
-        {
-          '@type': 'Service',
-          name: 'SEO Services in Pondicherry',
-          serviceType: 'Search Engine Optimization',
-          description:
-            'Google Maps SEO from Rs 2,999 a month for Pondicherry, Cuddalore and Villupuram businesses. Countable deliverables, honest timelines, no ranking guarantees.',
-          provider: {
-            '@type': 'Organization',
-            name: 'BM TechX',
-            url: 'https://bmtechx.in',
+  // Structured data, rendered into the page HTML so crawlers read it without JavaScript
+  const schemaData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://bmtechx.in/',
           },
-          areaServed: [
-            { '@type': 'City', name: 'Puducherry' },
-            { '@type': 'City', name: 'Cuddalore' },
-            { '@type': 'City', name: 'Villupuram' },
-            { '@type': 'City', name: 'Chennai' },
-            { '@type': 'City', name: 'Madurai' },
-            { '@type': 'State', name: 'Tamil Nadu' },
-          ],
-          hasOfferCatalog: {
-            '@type': 'OfferCatalog',
-            name: 'Google Maps SEO Plans',
-            itemListElement: [
-              {
-                '@type': 'Offer',
-                itemOffered: {
-                  '@type': 'Service',
-                  name: 'Google Maps SEO Starter',
-                  description: 'Profile optimization, services and description setup, 4 Google posts a month, basic keyword optimization, trust signals.',
-                },
-                price: 2999,
-                priceCurrency: 'INR',
-              },
-              {
-                '@type': 'Offer',
-                itemOffered: {
-                  '@type': 'Service',
-                  name: 'Google Maps SEO Growth',
-                  description: 'Everything in Starter plus 8 Google posts a month, review growth strategy, competitor analysis, Q&A and local keyword optimization.',
-                },
-                price: 4999,
-                priceCurrency: 'INR',
-              },
-              {
-                '@type': 'Offer',
-                itemOffered: {
-                  '@type': 'Service',
-                  name: 'Google Maps SEO Business',
-                  description: 'Everything in Growth plus citation building, advanced local SEO and weekly optimization.',
-                },
-                price: 8999,
-                priceCurrency: 'INR',
-              },
-            ],
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Services',
+            item: 'https://bmtechx.in/services/',
           },
-        },
-      ],
-    };
-
-    scriptTag.textContent = JSON.stringify(schemaData);
-
-    return () => {
-      if (scriptTag && scriptTag.parentNode) {
-        scriptTag.parentNode.removeChild(scriptTag);
-      }
-    };
-  }, []);
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: 'SEO Services',
+            item: 'https://bmtechx.in/services/seo/',
+          },
+        ],
+      },
+      {
+        '@type': 'Service',
+        name: 'SEO Services in Pondicherry',
+        serviceType: 'Search Engine Optimization',
+        description:
+          'Google Maps SEO from Rs 2,999 a month for Pondicherry, Cuddalore and Villupuram businesses. Countable deliverables, honest timelines, no ranking guarantees.',
+        provider: { '@id': ORG_ID },
+        areaServed: [
+          { '@type': 'City', name: 'Puducherry' },
+          { '@type': 'City', name: 'Cuddalore' },
+          { '@type': 'City', name: 'Villupuram' },
+          { '@type': 'City', name: 'Chennai' },
+          { '@type': 'City', name: 'Madurai' },
+          { '@type': 'State', name: 'Tamil Nadu' },
+        ],
+        hasOfferCatalog: offerCatalog('Google Maps SEO Plans', ['seo-starter', 'seo-growth', 'seo-business']),
+      },
+    ],
+  };
 
   const seoFaqs = [
     {
@@ -524,6 +466,8 @@ export function SeoPage({ onOpenQuote }: SeoPageProps) {
           )}
         </div>
       </section>
+
+      <JsonLd data={schemaData} />
     </div>
   );
 }
