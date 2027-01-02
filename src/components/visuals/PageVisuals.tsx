@@ -440,6 +440,28 @@ function Num({ n, suffix = '', prefix = '', label, on, delay }: { n: number; suf
   );
 }
 
+export function CareersVisual() {
+  const steps = [
+    ['Apply', 'Fill in the form and get a reference number.'],
+    ['Shortlist', 'The team reviews it and contacts you on WhatsApp.'],
+    ['Interview', 'Meet the panel. Bring your reference number.'],
+    ['Offer', 'If selected, your offer letter comes by email.'],
+  ];
+  return (
+    <ol className="space-y-3 text-left" aria-label="How hiring works">
+      {steps.map(([title, text], i) => (
+        <li key={title} className="flex items-start gap-4 rounded-xl border border-white/15 bg-white/5 p-4">
+          <span className="w-8 h-8 rounded-lg bg-[#FFE600] text-black font-bold text-sm flex items-center justify-center shrink-0">{i + 1}</span>
+          <div>
+            <div className="text-sm font-bold text-white font-display">{title}</div>
+            <div className="text-[13px] text-slate-300 leading-snug mt-0.5">{text}</div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 export function AboutVisual() {
   const [ref, seen] = useInView<HTMLDivElement>(0.2);
   return (

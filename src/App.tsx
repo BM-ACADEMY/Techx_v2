@@ -27,6 +27,7 @@ const SocialMediaPage = lazy(() => import('@/pages/SocialMediaPage').then(m => (
 const WhatsAppAutomationPage = lazy(() => import('@/pages/WhatsAppAutomationPage').then(m => ({ default: m.WhatsAppAutomationPage })));
 const PricingPage = lazy(() => import('@/pages/PricingPage').then(m => ({ default: m.PricingPage })));
 const AboutPage = lazy(() => import('@/pages/AboutPage').then(m => ({ default: m.AboutPage })));
+const CareersPage = lazy(() => import('@/pages/CareersPage').then(m => ({ default: m.CareersPage })));
 const ContactPage = lazy(() => import('@/pages/ContactPage').then(m => ({ default: m.ContactPage })));
 const RealEstatePage = lazy(() => import('@/pages/RealEstatePage').then(m => ({ default: m.RealEstatePage })));
 const WorkPage = lazy(() => import('@/pages/WorkPage').then(m => ({ default: m.WorkPage })));
@@ -90,6 +91,7 @@ export function App() {
               <Route path="/services/whatsapp-automation" element={<WhatsAppAutomationPage />} />
               <Route path="/pricing" element={<PricingPage onOpenQuote={handleOpenQuote} />} />
               <Route path="/about" element={<AboutPage />} />
+              <Route path="/careers" element={<CareersPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/industries/real-estate" element={<RealEstatePage />} />
               <Route path="/work" element={<WorkPage onOpenQuote={handleOpenQuote} />} />
