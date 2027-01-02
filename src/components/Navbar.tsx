@@ -74,9 +74,10 @@ export const Navbar: FC<NavbarProps> = ({ onOpenQuote }) => {
   const moreLinks = [
     { label: 'About', href: '/about/' },
     { label: 'Blog', href: '/blog/' },
+    { label: 'Careers', href: '/careers/' },
     { label: 'Portfolio', href: PORTFOLIO_URL, external: true },
   ];
-  const moreActive = path === '/about' || path === '/blog';
+  const moreActive = path === '/about' || path === '/blog' || path === '/careers';
 
   const openWhatsApp = () => {
     openWhatsAppChat(
@@ -233,7 +234,7 @@ export const Navbar: FC<NavbarProps> = ({ onOpenQuote }) => {
             Portfolio <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
           </a>
 
-          {/* More dropdown (smaller screens only): About, Blog and Portfolio */}
+          {/* More dropdown (smaller screens only): About, Blog, Careers and Portfolio */}
           <div
             ref={moreRef}
             className="relative xl:hidden"
@@ -351,6 +352,9 @@ export const Navbar: FC<NavbarProps> = ({ onOpenQuote }) => {
           </Link>
           <Link to="/blog/" className="block py-2 text-sm font-bold text-black border-b border-[#F1F5F9]">
             Blog & Guides
+          </Link>
+          <Link to="/careers/" className="block py-2 text-sm font-bold text-black border-b border-[#F1F5F9]">
+            Careers
           </Link>
           <Link to="/contact/" className="block py-2 text-sm font-bold text-black border-b border-[#F1F5F9]">
             Contact & WhatsApp

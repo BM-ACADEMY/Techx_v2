@@ -151,6 +151,7 @@ export const TrustFooter: FC<TrustFooterProps> = ({ onOpenPrivacy }) => {
 
           <div className="footer-bottom flex flex-wrap items-center justify-center gap-x-4">
             <Link to="/about/" className="hover:text-[#FFE600] transition-colors">About Team</Link>
+            <Link to="/careers/" className="hover:text-[#FFE600] transition-colors">Careers</Link>
             <Link to="/pricing/" className="hover:text-[#FFE600] transition-colors">Pricing</Link>
             <Link to="/contact/" className="hover:text-[#FFE600] transition-colors">Contact</Link>
             <Link to="/blog/" className="hover:text-[#FFE600] transition-colors">Blog</Link>

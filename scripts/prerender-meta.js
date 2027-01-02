@@ -61,6 +61,8 @@ const summary = () => {
 
 const pricesFor = (routePath) => {
   const p = trimSlash(routePath)
+  // Job applicants need the apply link, not the price list
+  if (p === '/careers') return '<p><a href="https://careers.afraventures.in/">Apply on the Afra Ventures careers site</a></p>'
   if (p === '/pricing') {
     const block = (title, items, withIncludes = true) => (items.length ? `<h2>${title}</h2><ul>${items.map((i) => itemHtml(i, withIncludes)).join('\n')}</ul>` : '')
     return block('One-time projects', pricing.one_time.filter((i) => typeof i.price === 'number')) +

@@ -32,7 +32,10 @@ export function StickyMobileCTA({ pageSrc, defaultIntent }: StickyMobileCTAProps
     return () => window.removeEventListener('scroll', handleScroll);
   }, [isDismissed]);
 
-  if (!isVisible || isDismissed) {
+  // Job applicants should use the apply form, not the sales WhatsApp
+  const isCareers = location.pathname.startsWith('/careers');
+
+  if (!isVisible || isDismissed || isCareers) {
     return null;
   }
 
